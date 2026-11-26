@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProjectBySlug, projects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import CaseNotes from "@/components/CaseNotes";
 
 export function generateStaticParams() {
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params,
 }: WorkPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) {
     return { title: "Project not found — Om Raje" };
   }
