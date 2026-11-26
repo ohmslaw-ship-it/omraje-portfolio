@@ -2,9 +2,8 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import ProjectCard from "@/components/ProjectCard";
-import ProjectIndex from "@/components/ProjectIndex";
-import { projects } from "@/content/projects";
+import HowIWork from "@/components/HowIWork";
+import ProjectRow from "@/components/ProjectRow";
 
 export default function Home() {
   return (
@@ -12,10 +11,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <ProjectIndex />
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
+        <ProjectRow />
+        <HowIWork />
         <About />
         <Contact />
       </main>

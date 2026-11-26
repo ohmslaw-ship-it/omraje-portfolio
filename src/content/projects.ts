@@ -62,3 +62,21 @@ export const projects: Project[] = [
     image: "/projects/adsgpt-command-center.jpg",
   },
 ];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getAdjacentProjects(slug: string): {
+  prev: Project | null;
+  next: Project | null;
+} {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) {
+    return { prev: null, next: null };
+  }
+  return {
+    prev: index > 0 ? projects[index - 1]! : null,
+    next: index < projects.length - 1 ? projects[index + 1]! : null,
+  };
+}
