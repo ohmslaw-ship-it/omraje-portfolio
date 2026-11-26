@@ -1,22 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Reveal from "@/components/Reveal";
-import {
-  getAdjacentProjects,
-  getProjectBySlug,
-  projects,
-} from "@/content/projects";
+import { getProjectBySlug, projects } from "@/content/projects";
+import CaseNotes from "@/components/CaseNotes";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
 
 type WorkPageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -32,134 +26,70 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkPage({ params }: WorkPageProps) {
+export default async function CasePage({ params }: WorkPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-  if (!project) {
-    notFound();
-  }
+  const i = projects.findIndex((p) => p.slug === slug);
+  if (i === -1) notFound();
+  const p = projects[i];
+  const prev = projects[(i - 1 + projects.length) % projects.length];
+  const next = projects[(i + 1) % projects.length];
 
-  const { prev, next } = getAdjacentProjects(slug);
+  const blocks = [
+    { label: "Problem", body: p.problem },
+    { label: "Insight", body: p.insight, big: p.keyNumber },
+    { label: "Key decision", body: p.decision },
+  ];
 
   return (
-    <>
-      <Header />
-      <main className="py-[var(--spacing-section)]">
-        <article className="content-wrap flex max-w-4xl flex-col gap-12 lg:gap-16">
-          <Reveal>
-            <Link
-              href="/#work"
-              className="focus-ring inline-flex text-muted transition-colors hover:text-ink"
-            >
-              ← All work
-            </Link>
-          </Reveal>
+    <main className="mx-auto w-full max-w-[1100px] px-6 pb-32 pt-28">
+      <Link href="/#work" className="text-sm text-[var(--muted)] hover:text-[var(--ink)]">← All work</Link>
 
-          <Reveal className="flex flex-col gap-4">
-            <h1 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-ink">
-              {project.title}
-            </h1>
-            <p className="text-xl text-muted">{project.oneLiner}</p>
-          </Reveal>
+      <header className="mt-10 grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
+        <div>
+          <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">{p.title}</h1>
+          <p className="mt-5 max-w-xl text-lg text-[var(--muted)]">{p.oneLiner}</p>
+          <a href={p.liveUrl} target="_blank" rel="noreferrer"
+             className="mt-8 inline-block rounded-full bg-[var(--ink)] px-6 py-3 text-sm text-white transition-opacity hover:opacity-80">
+            Live site ↗
+          </a>
+        </div>
+        <div className="md:text-right">
+          <div className="text-6xl font-semibold leading-none md:text-8xl">{p.keyNumber}</div>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] md:ml-auto md:max-w-xs">{p.insight}</p>
+        </div>
+      </header>
 
-          <Reveal>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-bg">
-              <Image
-                src={project.image}
-                alt=""
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 896px"
-                priority
-              />
-            </div>
-          </Reveal>
-
-          <Reveal>
-            <div>
-              <h2 className="mb-4 text-lg font-semibold text-ink">Problem</h2>
-              <p className="text-muted">{project.problem}</p>
-            </div>
-          </Reveal>
-
-          <Reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
-            {project.keyNumber ? (
-              <p className="text-[clamp(3rem,10vw,5.5rem)] font-semibold leading-none tracking-tight text-ink">
-                {project.keyNumber}
-              </p>
-            ) : null}
-            <div>
-              <h2 className="mb-4 text-lg font-semibold text-ink">Insight</h2>
-              <p className="text-xl leading-relaxed text-ink">{project.insight}</p>
-            </div>
-          </Reveal>
-
-          <Reveal>
-            <div>
-              <h2 className="mb-4 text-lg font-semibold text-ink">
-                Key decision
-              </h2>
-              <p className="text-muted">{project.decision}</p>
-            </div>
-          </Reveal>
-
-          {project.notes.length > 0 ? (
-            <Reveal>
-              <div>
-                <h2 className="mb-8 text-lg font-semibold text-ink">Notes</h2>
-                <ol className="flex flex-col gap-8 border-t border-line pt-8">
-                  {project.notes.map((note) => (
-                    <li
-                      key={note.n}
-                      className="grid gap-4 border-b border-line pb-8 last:border-b-0 last:pb-0 md:grid-cols-[auto_1fr]"
-                    >
-                      <span className="tabular-nums text-muted">{note.n}</span>
-                      <div className="flex flex-col gap-2">
-                        <h3 className="text-lg font-medium text-ink">
-                          {note.title}
-                        </h3>
-                        <p className="text-muted">{note.body}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+      {/* Pinned stacking cards */}
+      <section className="mt-28">
+        {blocks.map((b, n) => (
+          <div key={b.label} className="sticky mb-8" style={{ top: `${96 + n * 20}px` }}>
+            <div className="rounded-3xl border border-[var(--line)] bg-white p-8 shadow-[0_1px_0_rgba(0,0,0,0.02),0_12px_40px_-20px_rgba(0,0,0,0.15)] md:p-14">
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
+                <span className="text-sm text-[var(--muted)]">{b.label}</span>
               </div>
-            </Reveal>
-          ) : null}
+              {b.big && <div className="mt-8 text-5xl font-semibold md:text-6xl">{b.big}</div>}
+              <p className="mt-6 max-w-2xl text-2xl leading-snug tracking-tight md:text-3xl">{b.body}</p>
+            </div>
+          </div>
+        ))}
+      </section>
 
-          <Reveal>
-            <Link
-              href={project.liveUrl}
-              className="focus-ring inline-flex items-center justify-center border border-ink px-6 py-3 text-ink transition-colors hover:bg-ink hover:text-bg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open live site ↗
-            </Link>
-          </Reveal>
+      <section className="mt-32">
+        <h2 className="mb-10 text-3xl font-semibold tracking-tight">What to look at</h2>
+        <CaseNotes title={p.title} image={p.image} notes={p.notes} />
+      </section>
 
-          <Reveal className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:justify-between sm:gap-8">
-            {prev ? (
-              <Link
-                href={`/work/${prev.slug}`}
-                className="focus-ring text-muted transition-colors hover:text-ink"
-              >
-                ← Previous: {prev.title}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link
-                href={`/work/${next.slug}`}
-                className="focus-ring text-right text-muted transition-colors hover:text-ink"
-              >
-                Next: {next.title} →
-              </Link>
-            ) : null}
-          </Reveal>
-        </article>
-      </main>
-    </>
+      <nav className="mt-32 grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-10">
+        <Link href={`/work/${prev.slug}`} className="group">
+          <span className="text-sm text-[var(--muted)]">← Previous</span>
+          <div className="mt-2 text-2xl font-semibold group-hover:underline underline-offset-4">{prev.title}</div>
+        </Link>
+        <Link href={`/work/${next.slug}`} className="group text-right">
+          <span className="text-sm text-[var(--muted)]">Next →</span>
+          <div className="mt-2 text-2xl font-semibold group-hover:underline underline-offset-4">{next.title}</div>
+        </Link>
+      </nav>
+    </main>
   );
 }

@@ -2,6 +2,7 @@ export type ProjectNote = {
   n: number;
   title: string;
   body: string;
+  pos?: { x: number; y: number };
 };
 
 export type Project = {
@@ -29,7 +30,7 @@ export const projects: Project[] = [
     keyNumber: "83.3%",
     problem: "TODO",
     decision: "TODO",
-    notes: [{ n: 1, title: "TODO", body: "TODO" }],
+    notes: [{ n: 1, title: "TODO", body: "TODO", pos: { x: 20, y: 25 } }],
     liveUrl: "https://tokenscope-murex.vercel.app/",
     caseStudyUrl: "#",
     image: "/projects/tokenscope.jpg",
@@ -43,7 +44,7 @@ export const projects: Project[] = [
     keyNumber: "82",
     problem: "TODO",
     decision: "TODO",
-    notes: [{ n: 1, title: "TODO", body: "TODO" }],
+    notes: [{ n: 1, title: "TODO", body: "TODO", pos: { x: 65, y: 40 } }],
     liveUrl: "https://needfire.vercel.app/",
     caseStudyUrl: "https://needfire.vercel.app/case-study",
     image: "/projects/needfire.jpg",
@@ -56,7 +57,7 @@ export const projects: Project[] = [
     keyNumber: "4×",
     problem: "TODO",
     decision: "TODO",
-    notes: [{ n: 1, title: "TODO", body: "TODO" }],
+    notes: [{ n: 1, title: "TODO", body: "TODO", pos: { x: 40, y: 75 } }],
     liveUrl: "https://adsgpt-command-center.vercel.app/",
     caseStudyUrl: "#",
     image: "/projects/adsgpt-command-center.jpg",
