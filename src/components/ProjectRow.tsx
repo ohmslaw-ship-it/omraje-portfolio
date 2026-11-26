@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { projects, type Project } from "@/content/projects";
 
 const DRAG_THRESHOLD = 6;
-const EDGE_FADE = 64;
+const EDGE_FADE = 48;
 
 function buildRowMask(atStart: boolean, atEnd: boolean): string {
   const left =
@@ -61,7 +61,7 @@ function ProjectRowImage({ project }: { project: Project }) {
         src={project.image}
         alt=""
         fill
-        sizes="(max-width: 767px) 85vw, 520px"
+        sizes="(max-width: 767px) 85%, 42vw"
         className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] supports-[hover:hover]:group-hover/card:scale-[1.03]"
       />
     </div>
@@ -70,10 +70,7 @@ function ProjectRowImage({ project }: { project: Project }) {
 
 function ProjectRowCard({ project }: { project: Project }) {
   return (
-    <li
-      data-project-card
-      className="group/card w-[85vw] shrink-0 snap-start md:w-[520px]"
-    >
+    <li data-project-card className="project-row-card group/card">
       <article className="project-card relative flex h-full flex-col gap-5 rounded-2xl border border-transparent p-1 pb-2 transition-[border-color,box-shadow,transform] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] supports-[hover:hover]:hover:-translate-y-1 supports-[hover:hover]:hover:border-line supports-[hover:hover]:hover:shadow-[0_12px_40px_rgba(11,11,13,0.08)]">
         <Link
           href={`/work/${project.slug}`}
@@ -87,13 +84,15 @@ function ProjectRowCard({ project }: { project: Project }) {
               {project.title}
             </h3>
             <p className="text-muted">{project.oneLiner}</p>
-            <div className="flex items-baseline gap-4 pt-1">
+            <div className="flex items-start gap-4 pt-1">
               {project.keyNumber ? (
                 <p className="shrink-0 text-4xl font-semibold leading-none tracking-tight text-ink">
                   {project.keyNumber}
                 </p>
               ) : null}
-              <p className="line-clamp-1 text-ink">{project.insight}</p>
+              <p className="line-clamp-2 min-w-0 flex-1 text-ink">
+                {project.insight}
+              </p>
             </div>
             <div className="pointer-events-auto flex flex-wrap items-center gap-6 pt-2">
               <Link
@@ -165,9 +164,10 @@ export default function ProjectRow() {
       }
     });
 
+    const isLast = closest === cards.length - 1;
     cards[closest]?.scrollIntoView({
       behavior: "smooth",
-      inline: "start",
+      inline: isLast ? "end" : "start",
       block: "nearest",
     });
   }, []);
@@ -236,9 +236,11 @@ export default function ProjectRow() {
     const card = scroller.querySelectorAll<HTMLElement>(
       "[data-project-card]",
     )[index];
+    const cards = scroller.querySelectorAll<HTMLElement>("[data-project-card]");
+    const isLast = index === cards.length - 1;
     card?.scrollIntoView({
       behavior: "smooth",
-      inline: "start",
+      inline: isLast ? "end" : "start",
       block: "nearest",
     });
   }, []);
@@ -367,32 +369,32 @@ export default function ProjectRow() {
             {projects.length} {projects.length === 1 ? "project" : "projects"}
           </p>
         </Reveal>
-      </div>
 
-      <div
-        className="w-full max-w-full"
-        style={{
-          WebkitMaskImage: maskImage,
-          maskImage,
-        }}
-      >
-        <ul
-          ref={scrollerRef}
-          role="list"
-          tabIndex={0}
-          aria-label="Project cards"
-          className="no-scrollbar project-row-track flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onClickCapture={onClickCapture}
-          onKeyDown={onKeyDown}
+        <div
+          className="max-w-full overflow-x-clip"
+          style={{
+            WebkitMaskImage: maskImage,
+            maskImage,
+          }}
         >
-          {projects.map((project) => (
-            <ProjectRowCard key={project.slug} project={project} />
-          ))}
-        </ul>
+          <ul
+            ref={scrollerRef}
+            role="list"
+            tabIndex={0}
+            aria-label="Project cards"
+            className="no-scrollbar project-row-track flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing"
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onClickCapture={onClickCapture}
+            onKeyDown={onKeyDown}
+          >
+            {projects.map((project) => (
+              <ProjectRowCard key={project.slug} project={project} />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

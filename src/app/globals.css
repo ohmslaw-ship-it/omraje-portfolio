@@ -9,6 +9,7 @@
   --accent: #2f4be6;
   --container: 75rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --card-gap: 1.5rem;
 }
 
 @theme inline {
@@ -64,13 +65,23 @@ body {
   .project-row-track {
     width: 100%;
     max-width: 100%;
-    --row-inset: max(
-      var(--gutter),
-      calc((100% - var(--container)) / 2 + var(--gutter))
-    );
-    padding-left: var(--row-inset);
-    padding-right: var(--row-inset);
-    scroll-padding-left: var(--row-inset);
-    scroll-padding-right: var(--row-inset);
+    scroll-padding-left: 0;
+    scroll-padding-right: 0;
+  }
+
+  .project-row-card {
+    flex: 0 0 auto;
+    width: 85%;
+    scroll-snap-align: start;
+  }
+
+  .project-row-card:last-child {
+    scroll-snap-align: end;
+  }
+
+  @media (min-width: 768px) {
+    .project-row-card {
+      width: calc((100% - 2 * var(--card-gap)) / 2.4);
+    }
   }
 }
