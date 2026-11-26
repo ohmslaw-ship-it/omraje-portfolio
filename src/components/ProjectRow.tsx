@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
@@ -14,6 +15,58 @@ import Reveal from "@/components/Reveal";
 import { projects, type Project } from "@/content/projects";
 
 const DRAG_THRESHOLD = 6;
+const EDGE_FADE = 64;
+
+function buildRowMask(atStart: boolean, atEnd: boolean): string {
+  const left =
+    atStart ?
+      "black 0"
+    : `transparent 0, black ${EDGE_FADE}px`;
+  const right =
+    atEnd ?
+      "black 100%"
+    : `black calc(100% - ${EDGE_FADE}px), transparent 100%`;
+  return `linear-gradient(to right, ${left}, ${right})`;
+}
+
+function ProjectRowImage({ project }: { project: Project }) {
+  const [showImage, setShowImage] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const probe = new window.Image();
+    probe.onload = () => {
+      if (!cancelled) setShowImage(true);
+    };
+    probe.onerror = () => {
+      if (!cancelled) setShowImage(false);
+    };
+    probe.src = project.image;
+    return () => {
+      cancelled = true;
+    };
+  }, [project.image]);
+
+  if (!showImage) {
+    return (
+      <div className="flex aspect-[16/10] w-full items-center justify-center rounded-2xl border border-line bg-[#F2F2F4]">
+        <span className="px-6 text-center text-muted">{project.title}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-bg">
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes="(max-width: 767px) 85vw, 520px"
+        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] supports-[hover:hover]:group-hover/card:scale-[1.03]"
+      />
+    </div>
+  );
+}
 
 function ProjectRowCard({ project }: { project: Project }) {
   return (
@@ -28,15 +81,7 @@ function ProjectRowCard({ project }: { project: Project }) {
           aria-label={`View case study: ${project.title}`}
         />
         <div className="relative z-[2] pointer-events-none flex flex-col gap-5">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-bg">
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="(max-width: 767px) 85vw, 520px"
-              className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] supports-[hover:hover]:group-hover/card:scale-[1.03]"
-            />
-          </div>
+          <ProjectRowImage project={project} />
           <div className="flex flex-col gap-3 px-1">
             <h3 className="text-2xl font-semibold leading-tight text-ink">
               {project.title}
@@ -75,17 +120,91 @@ function ProjectRowCard({ project }: { project: Project }) {
 
 export default function ProjectRow() {
   const scrollerRef = useRef<HTMLUListElement>(null);
+  const momentumFrame = useRef<number | null>(null);
   const dragState = useRef({
     active: false,
     dragged: false,
     startX: 0,
     startScrollLeft: 0,
     pointerId: -1,
+    lastX: 0,
+    lastTime: 0,
+    velocity: 0,
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(projects.length > 1);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const maskImage = useMemo(
+    () => buildRowMask(atStart, atEnd),
+    [atStart, atEnd],
+  );
+
+  const stopMomentum = useCallback(() => {
+    if (momentumFrame.current != null) {
+      cancelAnimationFrame(momentumFrame.current);
+      momentumFrame.current = null;
+    }
+  }, []);
+
+  const snapToNearestCard = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const cards = scroller.querySelectorAll<HTMLElement>("[data-project-card]");
+    if (cards.length === 0) return;
+
+    let closest = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.offsetLeft - scroller.scrollLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = index;
+      }
+    });
+
+    cards[closest]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "start",
+      block: "nearest",
+    });
+  }, []);
+
+  const runMomentum = useCallback(
+    (initialVelocity: number) => {
+      stopMomentum();
+      let velocity = initialVelocity;
+
+      const step = () => {
+        const scroller = scrollerRef.current;
+        if (!scroller) return;
+
+        if (Math.abs(velocity) < 0.4) {
+          momentumFrame.current = null;
+          snapToNearestCard();
+          return;
+        }
+
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        const next = scroller.scrollLeft - velocity;
+        scroller.scrollLeft = Math.max(0, Math.min(next, maxScroll));
+
+        if (scroller.scrollLeft <= 0 || scroller.scrollLeft >= maxScroll) {
+          momentumFrame.current = null;
+          snapToNearestCard();
+          return;
+        }
+
+        velocity *= 0.92;
+        momentumFrame.current = requestAnimationFrame(step);
+      };
+
+      momentumFrame.current = requestAnimationFrame(step);
+    },
+    [snapToNearestCard, stopMomentum],
+  );
 
   const updateScrollState = useCallback(() => {
     const scroller = scrollerRef.current;
@@ -105,9 +224,9 @@ export default function ProjectRow() {
     });
 
     setActiveIndex(closest);
-    setCanScrollPrev(scroller.scrollLeft > 2);
-    setCanScrollNext(
-      scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 2,
+    setAtStart(scroller.scrollLeft <= 2);
+    setAtEnd(
+      scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2,
     );
   }, []);
 
@@ -139,20 +258,27 @@ export default function ProjectRow() {
     return () => {
       scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      stopMomentum();
     };
-  }, [updateScrollState]);
+  }, [updateScrollState, stopMomentum]);
 
   const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
     if (event.button !== 0) return;
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
+    stopMomentum();
+
+    const now = performance.now();
     dragState.current = {
       active: true,
       dragged: false,
       startX: event.clientX,
       startScrollLeft: scroller.scrollLeft,
       pointerId: event.pointerId,
+      lastX: event.clientX,
+      lastTime: now,
+      velocity: 0,
     };
     scroller.setPointerCapture(event.pointerId);
   };
@@ -162,13 +288,22 @@ export default function ProjectRow() {
     const drag = dragState.current;
     if (!scroller || !drag.active) return;
 
+    const now = performance.now();
     const delta = event.clientX - drag.startX;
     if (Math.abs(delta) > DRAG_THRESHOLD) {
       drag.dragged = true;
     }
-  if (drag.dragged) {
+
+    if (drag.dragged) {
       scroller.scrollLeft = drag.startScrollLeft - delta;
     }
+
+    const dt = now - drag.lastTime;
+    if (dt > 0) {
+      drag.velocity = (event.clientX - drag.lastX) / dt;
+    }
+    drag.lastX = event.clientX;
+    drag.lastTime = now;
   };
 
   const endDrag = (event: PointerEvent<HTMLUListElement>) => {
@@ -180,6 +315,19 @@ export default function ProjectRow() {
     if (scroller.hasPointerCapture(event.pointerId)) {
       scroller.releasePointerCapture(event.pointerId);
     }
+
+    if (!drag.dragged) return;
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || Math.abs(drag.velocity) < 0.05) {
+      snapToNearestCard();
+      return;
+    }
+
+    runMomentum(drag.velocity * 16);
   };
 
   const onClickCapture = (event: React.MouseEvent<HTMLUListElement>) => {
@@ -208,51 +356,32 @@ export default function ProjectRow() {
       className="border-b border-line py-[var(--spacing-section)]"
     >
       <div className="content-wrap">
-        <Reveal className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
-            <h2
-              id="selected-work-heading"
-              className="text-[clamp(1.75rem,3vw,2.25rem)] font-semibold text-ink"
-            >
-              Selected work
-            </h2>
-            <p className="text-muted">
-              {projects.length} {projects.length === 1 ? "project" : "projects"}
-            </p>
-          </div>
-          <div
-            className="hidden items-center gap-2 md:flex"
-            aria-label="Scroll projects"
+        <Reveal className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4 md:mb-12">
+          <h2
+            id="selected-work-heading"
+            className="text-[clamp(1.75rem,3vw,2.25rem)] font-semibold text-ink"
           >
-            <button
-              type="button"
-              className="focus-ring inline-flex h-11 w-11 items-center justify-center border border-line text-ink transition-colors enabled:hover:border-ink disabled:cursor-not-allowed disabled:text-muted"
-              aria-label="Show previous project"
-              disabled={!canScrollPrev}
-              onClick={() => scrollToIndex(Math.max(0, activeIndex - 1))}
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <button
-              type="button"
-              className="focus-ring inline-flex h-11 w-11 items-center justify-center border border-line text-ink transition-colors enabled:hover:border-ink disabled:cursor-not-allowed disabled:text-muted"
-              aria-label="Show next project"
-              disabled={!canScrollNext}
-              onClick={() =>
-                scrollToIndex(Math.min(projects.length - 1, activeIndex + 1))
-              }
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
+            Selected work
+          </h2>
+          <p className="text-muted">
+            {projects.length} {projects.length === 1 ? "project" : "projects"}
+          </p>
         </Reveal>
+      </div>
 
+      <div
+        className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2"
+        style={{
+          WebkitMaskImage: maskImage,
+          maskImage,
+        }}
+      >
         <ul
           ref={scrollerRef}
           role="list"
           tabIndex={0}
           aria-label="Project cards"
-          className="scrollbar-hide flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing motion-safe:scroll-smooth"
+          className="no-scrollbar project-row-inset flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
@@ -264,14 +393,6 @@ export default function ProjectRow() {
             <ProjectRowCard key={project.slug} project={project} />
           ))}
         </ul>
-
-        <p
-          className="mt-6 text-center text-muted md:hidden"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {activeIndex + 1} / {projects.length}
-        </p>
       </div>
     </section>
   );

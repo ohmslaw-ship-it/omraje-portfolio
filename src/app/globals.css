@@ -44,12 +44,22 @@ body {
     @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
 
-  .scrollbar-hide {
+  .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
 
-  .scrollbar-hide::-webkit-scrollbar {
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .project-row-inset {
+    padding-left: max(
+      clamp(1.25rem, 4vw, 2.5rem),
+      calc((100vw - var(--width-content)) / 2 + clamp(1.25rem, 4vw, 2.5rem))
+    );
+    padding-right: clamp(1.25rem, 4vw, 2.5rem);
   }
 }
