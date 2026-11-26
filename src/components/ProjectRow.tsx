@@ -224,7 +224,7 @@ export default function ProjectRow() {
     });
 
     setActiveIndex(closest);
-    setAtStart(scroller.scrollLeft <= 2);
+    setAtStart(scroller.scrollLeft <= 1);
     setAtEnd(
       scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2,
     );
@@ -353,7 +353,7 @@ export default function ProjectRow() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="border-b border-line py-[var(--spacing-section)]"
+      className="overflow-x-clip border-b border-line py-[var(--spacing-section)]"
     >
       <div className="content-wrap">
         <Reveal className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4 md:mb-12">
@@ -370,7 +370,7 @@ export default function ProjectRow() {
       </div>
 
       <div
-        className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2"
+        className="w-full max-w-full"
         style={{
           WebkitMaskImage: maskImage,
           maskImage,
@@ -381,7 +381,7 @@ export default function ProjectRow() {
           role="list"
           tabIndex={0}
           aria-label="Project cards"
-          className="no-scrollbar project-row-inset flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing"
+          className="no-scrollbar project-row-track flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-1 active:cursor-grabbing"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
