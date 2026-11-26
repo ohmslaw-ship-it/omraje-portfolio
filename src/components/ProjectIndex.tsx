@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/content/projects";
 
 export default function ProjectIndex() {
@@ -12,7 +13,11 @@ export default function ProjectIndex() {
         <h2 id="work-heading" className="sr-only">
           Selected work
         </h2>
-        <ol className="flex flex-col divide-y divide-line border-y border-line">
+        <Reveal
+          as="ol"
+          stagger={0.1}
+          className="flex flex-col divide-y divide-line border-y border-line"
+        >
           {projects.map((project, index) => (
             <li key={project.slug}>
               <Link
@@ -31,7 +36,7 @@ export default function ProjectIndex() {
               </Link>
             </li>
           ))}
-        </ol>
+        </Reveal>
       </div>
     </section>
   );

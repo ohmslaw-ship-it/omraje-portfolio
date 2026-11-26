@@ -1,4 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLayoutEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 import { site } from "@/content/site";
 
 const nav = [
@@ -9,8 +16,28 @@ const nav = [
 ] as const;
 
 export default function Header() {
+  const [pastHero, setPastHero] = useState(false);
+
+  useLayoutEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: hero,
+      start: "bottom top",
+      onEnter: () => setPastHero(true),
+      onLeaveBack: () => setPastHero(false),
+    });
+
+    return () => trigger.kill();
+  }, []);
+
   return (
-    <header className="border-b border-line">
+    <header
+      className={`sticky top-0 z-40 bg-bg transition-colors ${
+        pastHero ? "border-b border-line" : "border-b border-transparent"
+      }`}
+    >
       <div className="content-wrap flex flex-wrap items-center justify-between gap-4 py-6">
         <Link href="#" className="focus-ring text-lg font-semibold text-ink">
           {site.name}

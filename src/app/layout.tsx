@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Intro from "@/components/Intro";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { generalSans } from "@/lib/fonts";
 import "./globals.css";
 
@@ -15,7 +17,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${generalSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <SmoothScrollProvider>
+          {children}
+          <Intro />
+        </SmoothScrollProvider>
+      </body>
     </html>
   );
 }
