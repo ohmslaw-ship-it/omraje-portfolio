@@ -55,7 +55,9 @@ export default async function CasePage({ params }: WorkPageProps) {
         </div>
         <div className="md:text-right">
           <div className="text-6xl font-semibold leading-none md:text-8xl">{p.keyNumber}</div>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] md:ml-auto md:max-w-xs">{p.insight}</p>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] md:ml-auto md:max-w-xs">
+            {p.headerLine ?? p.insight}
+          </p>
         </div>
       </header>
 

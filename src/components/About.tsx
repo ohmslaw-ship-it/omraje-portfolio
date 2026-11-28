@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import { aboutParagraph } from "@/content/site";
 
 export default function About() {
   return (
@@ -16,13 +17,8 @@ export default function About() {
             About
           </h2>
         </Reveal>
-        <Reveal className="flex flex-col gap-6">
-          <p className="text-muted">
-            TODO — short line about background and focus.
-          </p>
-          <p className="text-muted">
-            TODO — short line about what you are looking for next.
-          </p>
+        <Reveal>
+          <p className="text-muted">{aboutParagraph}</p>
         </Reveal>
       </div>
     </section>

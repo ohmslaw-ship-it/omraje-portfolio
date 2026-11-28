@@ -8,7 +8,8 @@ export default function Hero() {
       id="hero"
       className="border-b border-line py-[var(--spacing-section)]"
     >
-      <div className="content-wrap flex max-w-3xl flex-col gap-8">
+      <div className="mx-auto w-full max-w-[1100px] px-6">
+        <div className="flex max-w-3xl flex-col gap-8">
         <Reveal>
           <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-ink">
             Hello, I&apos;m Om.
@@ -52,6 +53,7 @@ export default function Hero() {
             </li>
           </ul>
         </Reveal>
+        </div>
       </div>
     </section>
   );
