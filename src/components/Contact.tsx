@@ -16,7 +16,7 @@ export default function Contact() {
           <p className="text-muted">Get in touch</p>
           <a
             href={`mailto:${site.email}`}
-            className="focus-ring inline-block text-[clamp(1.75rem,5vw,3.5rem)] font-semibold leading-tight text-bg underline decoration-line/40 underline-offset-8 transition-opacity hover:opacity-90"
+            className="focus-ring inline-block max-w-full text-[clamp(1.75rem,5vw,3.5rem)] font-semibold leading-tight text-bg underline underline-offset-4 transition-opacity hover:opacity-90"
           >
             {site.email}
           </a>

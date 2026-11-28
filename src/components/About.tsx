@@ -18,7 +18,9 @@ export default function About() {
           </h2>
         </Reveal>
         <Reveal>
-          <p className="text-muted">{aboutParagraph}</p>
+          <p className="max-w-[640px] text-xl leading-snug text-muted">
+            {aboutParagraph}
+          </p>
         </Reveal>
       </div>
     </section>

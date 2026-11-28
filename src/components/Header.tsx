@@ -11,7 +11,6 @@ import { site } from "@/content/site";
 const nav = [
   { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
-  { href: site.resumeUrl, label: "Resume" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
@@ -38,7 +37,7 @@ export default function Header() {
         pastHero ? "border-b border-line" : "border-b border-transparent"
       }`}
     >
-      <div className="content-wrap flex flex-wrap items-center justify-between gap-4 py-6">
+      <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Link href="#" className="focus-ring text-lg font-semibold text-ink">
           {site.name}
         </Link>

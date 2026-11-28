@@ -36,7 +36,7 @@ export default async function CasePage({ params }: WorkPageProps) {
 
   const blocks = [
     { label: "Problem", body: p.problem },
-    { label: "Insight", body: p.insight, big: p.keyNumber },
+    { label: "Insight", body: p.insight },
     { label: "Key decision", body: p.decision },
   ];
 
@@ -70,7 +70,6 @@ export default async function CasePage({ params }: WorkPageProps) {
                 <span className="text-sm text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
                 <span className="text-sm text-[var(--muted)]">{b.label}</span>
               </div>
-              {b.big && <div className="mt-8 text-5xl font-semibold md:text-6xl">{b.big}</div>}
               <p className="mt-6 max-w-2xl text-2xl leading-snug tracking-tight md:text-3xl">{b.body}</p>
             </div>
           </div>
