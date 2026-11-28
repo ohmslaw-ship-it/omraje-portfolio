@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Note = { n: number; title: string; body: string; pos?: { x: number; y: number } };
@@ -14,10 +15,18 @@ export default function CaseNotes({ title, image, notes }: { title: string; imag
       <div className="md:sticky md:top-24 md:self-start">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#F2F2F4]">
           {imgOk ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt={`${title} screenshot`} className="h-full w-full object-cover" onError={() => setImgOk(false)} />
+            <Image
+              src={image}
+              alt={`${title} screenshot`}
+              fill
+              sizes="(max-width: 767px) 100vw, 700px"
+              className="object-cover object-top"
+              onError={() => setImgOk(false)}
+            />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">{title}</div>
+            <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
+              {title}
+            </div>
           )}
           {notes.map((note, i) => {
             const pos = note.pos ?? { x: 15 + i * 30, y: 30 + (i % 2) * 30 };

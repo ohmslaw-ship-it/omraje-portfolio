@@ -1,8 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/content/projects";
+
+function ProjectRowShot({ title, image }: { title: string; image: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#F2F2F4] transition-transform duration-500 ease-out group-hover:-translate-y-1">
+      {failed ? (
+        <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
+          {title}
+        </div>
+      ) : (
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(max-width: 767px) 85vw, 460px"
+          className="object-cover object-top"
+          onError={() => setFailed(true)}
+          draggable={false}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function ProjectRow() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -85,12 +110,7 @@ export default function ProjectRow() {
               className="group w-[85%] shrink-0 snap-start md:w-[calc((100%-48px)/2.4)]"
             >
               <Link href={`/work/${p.slug}`} className="block" draggable={false}>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#F2F2F4] transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                  {/* swap for <Image> once real screenshots are in /public/projects */}
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
-                    {p.title}
-                  </div>
-                </div>
+                <ProjectRowShot title={p.title} image={p.image} />
                 <h3 className="mt-5 text-xl font-semibold">{p.title}</h3>
                 <p className="mt-1 text-sm text-[var(--muted)]">{p.oneLiner}</p>
                 <div className="mt-4 flex items-start gap-3">
