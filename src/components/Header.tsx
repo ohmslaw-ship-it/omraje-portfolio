@@ -41,7 +41,7 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors ${
+      className={`boot-nav sticky top-0 z-40 transition-colors ${
         scrolled ? "bg-bg" : "bg-transparent"
       } ${pastHero ? "border-b border-hair" : "border-b border-transparent"}`}
     >

@@ -118,7 +118,18 @@ export default function SmoothScrollProvider({
     ScrollTrigger.addEventListener("refresh", onRefresh);
     ScrollTrigger.refresh();
 
+    let onBootDone: (() => void) | null = null;
+    if (root.hasAttribute("data-boot")) {
+      lenis.stop();
+      onBootDone = () => {
+        lenis.start();
+        ScrollTrigger.refresh();
+      };
+      window.addEventListener("omboot:done", onBootDone, { once: true });
+    }
+
     return () => {
+      if (onBootDone) window.removeEventListener("omboot:done", onBootDone);
       document.removeEventListener("click", onAnchorClick, true);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       lenis.off("scroll", onScroll);

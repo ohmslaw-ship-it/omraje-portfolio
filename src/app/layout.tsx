@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Intro from "@/components/Intro";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import { BOOT_SCRIPT } from "@/lib/boot";
 import { generalSans } from "@/lib/fonts";
 import "./globals.css";
 
@@ -22,12 +22,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{if(localStorage.getItem('omraje:intro')!=='seen'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.setAttribute('data-intro','pending');setTimeout(function(){d.removeAttribute('data-intro')},4000)}}catch(e){}})();",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <noscript>
           <style>
             {
@@ -36,10 +31,9 @@ export default function RootLayout({
           </style>
         </noscript>
       </head>
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <SmoothScrollProvider>
           {children}
-          <Intro />
         </SmoothScrollProvider>
       </body>
     </html>

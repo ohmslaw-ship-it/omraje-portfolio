@@ -104,14 +104,6 @@ body {
   animation-delay: var(--d, 0s);
 }
 
-html[data-intro="pending"]::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  background: var(--bg);
-}
-
 .spotlight {
   position: absolute;
   pointer-events: none;
@@ -144,6 +136,30 @@ html[data-intro="pending"]::after {
   }
 }
 
+/* ---------- Line loader (first visit per tab session, "/" only) ---------- */
+#om-boot { display: none; }
+html[data-boot] #om-boot { display: block; position: fixed; inset: 0; z-index: 100; }
+#om-boot .ob-cover { position: absolute; left: 0; right: 0; height: 50%; background: var(--bg); }
+#om-boot .ob-top { top: 0; }
+#om-boot .ob-bot { bottom: 0; }
+#om-boot .ob-ln { position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -1px; background: #e4e4e7; transform: scaleX(0); transform-origin: 50% 50%; will-change: transform, opacity; }
+/* the name's mask ends 8px above the rule, so the rule never crosses a glyph */
+#om-boot .ob-nw { position: absolute; left: 0; right: 0; bottom: calc(50% + 8px); display: flex; justify-content: center; overflow: hidden; will-change: transform, opacity; }
+#om-boot .ob-nm { display: block; padding: 0 0 10px; font-weight: 500; font-size: clamp(30px, 3.3vw, 46px); letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); white-space: nowrap; transform: translateY(105%); }
+/* hero + nav wait for the loader; after a boot they use the faster mockup timings */
+html[data-booted] .hero-rise { animation-duration: 0.62s; animation-delay: calc(var(--d, 0s) * 0.5); }
+html[data-booted] .boot-nav { animation: hero-rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+html[data-boot] .hero-rise, html[data-boot] .boot-nav { animation-play-state: paused; }
+html[data-boot="open"] .hero-rise { animation-play-state: running; }
+/* spotlight starts under the cover at 200ms (data-boot="lit") */
+html[data-booted] .spotlight { animation: spotlight 1.6s ease 0.05s 1 forwards; }
+html[data-boot="run"] .spotlight { animation: none; opacity: 0; }
+/* every hairline and section below the hero stays hidden during boot, then fades in */
+html[data-boot] main > section:not(#hero) { opacity: 0; }
+html[data-boot] #hero { border-bottom-color: transparent; }
+html[data-booted] main > section:not(#hero) { transition: opacity 0.5s; }
+html[data-booted] #hero { transition: border-color 0.5s; }
+
 @media (prefers-reduced-motion: reduce) {
   .spotlight {
     animation: none;
@@ -161,4 +177,6 @@ html[data-intro="pending"]::after {
   .hero-rise {
     animation: none;
   }
+
+  #om-boot { display: none !important; }
 }
