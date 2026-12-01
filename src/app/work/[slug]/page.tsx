@@ -65,7 +65,7 @@ export default async function CasePage({ params }: WorkPageProps) {
       <section className="mt-28">
         {blocks.map((b, n) => (
           <div key={b.label} className="sticky mb-8" style={{ top: `${96 + n * 20}px` }}>
-            <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-8 shadow-none md:p-14">
+            <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-8 shadow-[0_-18px_40px_-14px_rgba(0,0,0,0.9)] md:p-14">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
                 <span className="text-sm text-[var(--muted)]">{b.label}</span>

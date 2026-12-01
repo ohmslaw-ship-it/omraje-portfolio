@@ -29,15 +29,13 @@ export default function Header() {
       onLeaveBack: () => setPastHero(false),
     });
 
-    const scrollTrigger = ScrollTrigger.create({
-      start: 8,
-      end: "max",
-      onToggle: (s) => setScrolled(s.isActive),
-    });
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       heroTrigger.kill();
-      scrollTrigger.kill();
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

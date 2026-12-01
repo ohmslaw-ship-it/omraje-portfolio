@@ -71,6 +71,7 @@ export default function Intro() {
 
   useLayoutEffect(() => {
     if (prefersReducedMotion() || hasSeenIntro()) {
+      document.documentElement.removeAttribute("data-intro");
       return;
     }
     setActive(true);
@@ -80,6 +81,7 @@ export default function Intro() {
     if (!active) return;
 
     lockPageScroll();
+    document.documentElement.removeAttribute("data-intro");
     lenisRef.current?.stop();
 
     const overlay = overlayRef.current;
