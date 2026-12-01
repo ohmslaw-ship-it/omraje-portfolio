@@ -58,9 +58,19 @@ export default function Reveal<T extends ElementType = "div">({
       { rootMargin: "0px 0px -12% 0px", threshold: 0 }
     );
 
-    observer.observe(el);
+    // While the Line loader runs, start observing only once it has finished.
+    const root = document.documentElement;
+    const start = () => observer.observe(el);
+    if (root.hasAttribute("data-boot")) {
+      window.addEventListener("omboot:done", start, { once: true });
+    } else {
+      start();
+    }
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("omboot:done", start);
+      observer.disconnect();
+    };
   }, [stagger]);
 
   const mergedStyle = {

@@ -73,10 +73,10 @@ body {
 [data-reveal=""],
 [data-reveal="stagger"] > * {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, var(--reveal-y, 24px), 0);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity var(--reveal-dur, 0.65s) cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform var(--reveal-dur, 0.65s) cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: calc(
     var(--reveal-delay, 0s) + var(--reveal-i, 0) * var(--reveal-step, 0s)
   );

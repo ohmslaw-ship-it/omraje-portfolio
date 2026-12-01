@@ -2,16 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/content/projects";
+
+const linkClass =
+  "focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current";
 
 function ProjectRowShot({ title, image }: { title: string; image: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-card transition-transform duration-500 ease-out group-hover:-translate-y-1">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-card transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:-translate-y-1 group-hover:border-[#3f3f46]">
       {failed ? (
-        <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
+        <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
           {title}
         </div>
       ) : (
@@ -31,14 +35,12 @@ function ProjectRowShot({ title, image }: { title: string; image: string }) {
 
 export default function ProjectRow() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   const drag = useRef({ down: false, moved: false, x: 0, left: 0 });
 
   const update = () => {
     const el = trackRef.current;
     if (!el) return;
-    setAtStart(el.scrollLeft < 4);
     setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 4);
   };
 
@@ -81,54 +83,73 @@ export default function ProjectRow() {
     }
   };
 
-  const mask = `linear-gradient(to right, ${atStart ? "#000" : "transparent"} 0, #000 ${atStart ? "0" : "48px"}, #000 calc(100% - ${atEnd ? "0px" : "48px"}), ${atEnd ? "#000" : "transparent"} 100%)`;
+  // 24px left fade only covers the bleed gutter; 48px right fade disappears at the end of the row.
+  const mask = `linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - ${atEnd ? "0px" : "48px"}), ${atEnd ? "#000" : "transparent"} 100%)`;
 
   return (
     <section id="work" className="py-24 md:py-32">
       <div className="mx-auto w-full max-w-[1100px] px-6">
-        <div className="mb-10 flex items-baseline gap-3">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Selected work</h2>
-          <span className="text-sm text-[var(--muted)]">{projects.length} projects</span>
-        </div>
-
-        <div
-          ref={trackRef}
-          onScroll={update}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onPointerLeave={endDrag}
-          onClickCapture={onClickCapture}
-          tabIndex={0}
-          aria-label="Selected projects"
-          className="no-scrollbar flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto outline-none select-none"
-          style={{ WebkitMaskImage: mask, maskImage: mask }}
+        <Reveal
+          style={{ "--reveal-y": "16px", "--reveal-dur": "0.6s" } as CSSProperties}
         >
-          {projects.map((p) => (
-            <article
-              key={p.slug}
-              className="group w-[85%] shrink-0 snap-start md:w-[calc((100%-48px)/2.4)]"
-            >
-              <Link href={`/work/${p.slug}`} className="block" draggable={false}>
-                <ProjectRowShot title={p.title} image={p.image} />
-                <h3 className="mt-5 text-xl font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm text-[var(--muted)]">{p.oneLiner}</p>
-                <div className="mt-4 flex items-start gap-3">
-                  <span className="text-3xl font-semibold leading-none">{p.keyNumber}</span>
-                  <p className="line-clamp-2 text-sm leading-snug">{p.insight}</p>
-                </div>
-              </Link>
-              <div className="mt-4 flex gap-5 text-sm">
-                <Link href={`/work/${p.slug}`} className="underline-offset-4 hover:underline" draggable={false}>
-                  Case study →
+          <div className="mb-10 flex items-baseline gap-3">
+            <h2 className="text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink md:text-[2.25rem]">
+              Selected work
+            </h2>
+            <span className="text-sm text-muted">{projects.length} projects</span>
+          </div>
+
+          <div
+            ref={trackRef}
+            onScroll={update}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerLeave={endDrag}
+            onClickCapture={onClickCapture}
+            tabIndex={0}
+            aria-label="Selected projects"
+            className="no-scrollbar -mt-1.5 -ml-6 flex cursor-grab snap-x snap-mandatory scroll-pl-6 gap-6 overflow-x-auto pt-1.5 pl-6 outline-none select-none"
+            style={{ WebkitMaskImage: mask, maskImage: mask }}
+          >
+            {projects.map((p) => (
+              <article
+                key={p.slug}
+                className="group w-[85%] min-w-0 shrink-0 snap-start md:w-[calc((100%-48px)/2.2)]"
+              >
+                <Link href={`/work/${p.slug}`} className="block" draggable={false}>
+                  <ProjectRowShot title={p.title} image={p.image} />
+                  <h3 className="mt-5 text-xl font-semibold leading-[1.3] tracking-[-0.015em] text-ink">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-normal text-muted">{p.oneLiner}</p>
+                  <div className="mt-4 flex items-start gap-3.5">
+                    <span className="shrink-0 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink tabular-nums">
+                      {p.keyNumber}
+                    </span>
+                    <p className="line-clamp-2 pt-[3px] text-sm leading-normal text-muted">
+                      {p.insight}
+                    </p>
+                  </div>
                 </Link>
-                <a href={p.liveUrl} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline" draggable={false}>
-                  Live site ↗
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-4 flex gap-6 text-sm">
+                  <Link href={`/work/${p.slug}`} className={linkClass} draggable={false}>
+                    Case study →
+                  </Link>
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={linkClass}
+                    draggable={false}
+                  >
+                    Live site ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
