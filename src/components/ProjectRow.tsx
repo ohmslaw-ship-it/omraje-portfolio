@@ -9,7 +9,7 @@ function ProjectRowShot({ title, image }: { title: string; image: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#F2F2F4] transition-transform duration-500 ease-out group-hover:-translate-y-1">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-card transition-transform duration-500 ease-out group-hover:-translate-y-1">
       {failed ? (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
           {title}

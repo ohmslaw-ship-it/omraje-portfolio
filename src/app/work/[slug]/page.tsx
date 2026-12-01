@@ -49,7 +49,7 @@ export default async function CasePage({ params }: WorkPageProps) {
           <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">{p.title}</h1>
           <p className="mt-5 max-w-xl text-lg text-[var(--muted)]">{p.oneLiner}</p>
           <a href={p.liveUrl} target="_blank" rel="noreferrer"
-             className="mt-8 inline-block rounded-full bg-[var(--ink)] px-6 py-3 text-sm text-white transition-opacity hover:opacity-80">
+             className="mt-8 inline-block rounded-full bg-[var(--ink)] px-6 py-3 text-sm text-[var(--bg)] transition-opacity hover:opacity-80">
             Live site ↗
           </a>
         </div>
@@ -65,7 +65,7 @@ export default async function CasePage({ params }: WorkPageProps) {
       <section className="mt-28">
         {blocks.map((b, n) => (
           <div key={b.label} className="sticky mb-8" style={{ top: `${96 + n * 20}px` }}>
-            <div className="rounded-3xl border border-[var(--line)] bg-white p-8 shadow-[0_1px_0_rgba(0,0,0,0.02),0_12px_40px_-20px_rgba(0,0,0,0.15)] md:p-14">
+            <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-8 shadow-none md:p-14">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
                 <span className="text-sm text-[var(--muted)]">{b.label}</span>

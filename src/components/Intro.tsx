@@ -141,7 +141,7 @@ export default function Intro() {
       onWheel={skip}
       onTouchStart={skip}
     >
-      <p className="px-6 text-center text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-bg">
+      <p className="px-6 text-center text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-ink">
         {WORDS.map((word, index) => (
           <span
             key={`${word}-${index}`}

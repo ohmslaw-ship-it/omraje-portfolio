@@ -13,7 +13,7 @@ export default function CaseNotes({ title, image, notes }: { title: string; imag
   return (
     <div className="grid gap-10 md:grid-cols-[1.3fr_1fr]">
       <div className="md:sticky md:top-24 md:self-start">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#F2F2F4]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-card">
           {imgOk ? (
             <Image
               src={image}
@@ -62,7 +62,7 @@ export default function CaseNotes({ title, image, notes }: { title: string; imag
               onMouseEnter={() => setActive(note.n)}
               onMouseLeave={() => setActive(null)}
               className="flex gap-5 rounded-2xl p-5 transition-colors duration-300"
-              style={{ background: on ? "#F6F6F8" : "transparent" }}
+              style={{ background: on ? "#0c0c0e" : "transparent" }}
             >
               <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white" style={{ background: RED }}>
                 {note.n}

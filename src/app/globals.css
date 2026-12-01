@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --ink: #0b0b0d;
-  --muted: #5c5c63;
-  --line: #e6e6ea;
-  --dark: #0b0b0d;
+  --bg: #050505;
+  --ink: #f4f4f5;
+  --soft: #d4d4d8;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --line: #27272a;
+  --hair: #18181b;
+  --card: #0c0c0e;
+  --dark: #050505;
   --accent: #2f4be6;
   --container: 75rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
@@ -14,8 +18,12 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
+  --color-soft: var(--soft);
   --color-muted: var(--muted);
+  --color-dim: var(--dim);
   --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-card: var(--card);
   --color-dark: var(--dark);
   --color-accent: var(--accent);
   --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
@@ -24,6 +32,8 @@
 }
 
 html {
+  color-scheme: dark;
+  background: var(--bg);
   scroll-behavior: auto;
   overflow-x: clip;
   max-width: 100%;
@@ -47,7 +57,7 @@ body {
   }
 
   .focus-ring {
-    @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted;
   }
 
   .no-scrollbar {
@@ -57,5 +67,45 @@ body {
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+.spotlight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  height: 169%;
+  width: 84%;
+  left: 240px;
+  top: -80px;
+  animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .spotlight {
+    width: 230%;
+    height: 120%;
+    left: -30%;
+    top: -60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -40%);
   }
 }

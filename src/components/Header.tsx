@@ -16,26 +16,36 @@ const nav = [
 
 export default function Header() {
   const [pastHero, setPastHero] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useLayoutEffect(() => {
     const hero = document.getElementById("hero");
     if (!hero) return;
 
-    const trigger = ScrollTrigger.create({
+    const heroTrigger = ScrollTrigger.create({
       trigger: hero,
       start: "bottom top",
       onEnter: () => setPastHero(true),
       onLeaveBack: () => setPastHero(false),
     });
 
-    return () => trigger.kill();
+    const scrollTrigger = ScrollTrigger.create({
+      start: 8,
+      end: "max",
+      onToggle: (s) => setScrolled(s.isActive),
+    });
+
+    return () => {
+      heroTrigger.kill();
+      scrollTrigger.kill();
+    };
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-bg transition-colors ${
-        pastHero ? "border-b border-line" : "border-b border-transparent"
-      }`}
+      className={`sticky top-0 z-40 transition-colors ${
+        scrolled ? "bg-bg" : "bg-transparent"
+      } ${pastHero ? "border-b border-hair" : "border-b border-transparent"}`}
     >
       <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Link href="#" className="focus-ring text-lg font-semibold text-ink">

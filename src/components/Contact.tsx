@@ -6,7 +6,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-dark py-[var(--spacing-section)] text-bg"
+      className="bg-bg py-[var(--spacing-section)] text-ink"
     >
       <div className="content-wrap">
         <h2 id="contact-heading" className="sr-only">
@@ -16,7 +16,7 @@ export default function Contact() {
           <p className="text-muted">Get in touch</p>
           <a
             href={`mailto:${site.email}`}
-            className="focus-ring inline-block max-w-full text-[clamp(1.75rem,5vw,3.5rem)] font-semibold leading-tight text-bg underline underline-offset-4 transition-opacity hover:opacity-90"
+            className="focus-ring inline-block max-w-full text-[clamp(1.75rem,5vw,3.5rem)] font-semibold leading-tight text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-4 transition-opacity hover:opacity-90 hover:decoration-current"
           >
             {site.email}
           </a>
