@@ -33,6 +33,7 @@ html {
   background: var(--bg);
   scroll-behavior: auto;
   overflow-x: clip;
+  scrollbar-gutter: stable;
   max-width: 100%;
 }
 body {
