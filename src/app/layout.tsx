@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import { site } from "@/content/site";
 import { BOOT_SCRIPT } from "@/lib/boot";
 import { generalSans } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Om Raje — AI product & UX",
-  description:
-    "Portfolio of Om Raje — entry-level AI product and UX designer.",
+  title: `${site.name} — ${site.role}`,
+  description: `${site.name} — ${site.role}. Case studies: Tokenscope, Needfire and AdsGPT Command Center.`,
 };
 
 export default function RootLayout({

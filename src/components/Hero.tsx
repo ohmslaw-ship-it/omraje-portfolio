@@ -26,15 +26,9 @@ export default function Hero() {
           >
             {site.role}
           </p>
-          <p
-            className="hero-rise max-w-[612px] text-muted"
-            style={{ "--d": "0.36s" } as CSSProperties}
-          >
-            {site.aiLine}
-          </p>
           <ul
             className="hero-rise flex flex-wrap gap-x-[22px] gap-y-[10px] sm:gap-x-8 sm:gap-y-3"
-            style={{ "--d": "0.48s" } as CSSProperties}
+            style={{ "--d": "0.36s" } as CSSProperties}
           >
             <li className="basis-full sm:basis-auto">
               <a
