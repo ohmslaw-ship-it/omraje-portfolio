@@ -31,7 +31,7 @@ if(done)return;
 try{
 var t=skip?END:Math.min(END,now-t0),H=window.innerHeight,cy=H/2;
 var kn=o4(seg(t,160,540));
-nm.style.transform="translateY("+(105*(1-kn))+"%)";nm.style.letterSpacing=(.02*(1-kn)-.03)+"em";
+nm.style.transform="translateY("+(8*(1-kn))+"px)";nm.style.opacity=String(kn);
 if(t>=200&&!lit){lit=true;d.setAttribute("data-boot","lit")}
 if(t<780){var kd=o4(seg(t,0,400));a.style.transform=b.style.transform="scaleX("+kd+")";top.style.height=bot.style.height=cy+"px";requestAnimationFrame(frame);return}
 if(h1Top===null){var h=document.querySelector("#hero h1");h1Top=h?h.getBoundingClientRect().top:-1e9}
@@ -46,7 +46,7 @@ if(t>=END){finish();return}
 requestAnimationFrame(frame);
 }
 function start(){if(t0)return;requestAnimationFrame(function(now){t0=now;frame(now)})}
-try{Promise.race([document.fonts.load("500 46px "+getComputedStyle(nm).fontFamily),new Promise(function(r){setTimeout(r,300)})]).then(start,start)}catch(e){start()}
+try{var fam=getComputedStyle(nm).fontFamily;Promise.race([Promise.all([document.fonts.load("400 21px "+fam),document.fonts.load("500 46px "+fam),document.fonts.load("600 72px "+fam)]),new Promise(function(r){setTimeout(r,1000)})]).then(start,start)}catch(e){start()}
 }
 requestAnimationFrame(wait);
 })();`;

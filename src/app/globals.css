@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 :root {
   --bg: #050505;
   --ink: #f4f4f5;
@@ -14,7 +13,6 @@
   --container: 75rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
 }
-
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
@@ -30,7 +28,6 @@
   --spacing-section: clamp(4rem, 10vw, 7rem);
   --width-content: var(--container);
 }
-
 html {
   color-scheme: dark;
   background: var(--bg);
@@ -38,7 +35,6 @@ html {
   overflow-x: clip;
   max-width: 100%;
 }
-
 body {
   background: var(--bg);
   color: var(--ink);
@@ -47,7 +43,6 @@ body {
   overflow-x: clip;
   max-width: 100%;
 }
-
 @layer utilities {
   .content-wrap {
     width: 100%;
@@ -55,21 +50,17 @@ body {
     margin-inline: auto;
     padding-inline: 24px;
   }
-
   .focus-ring {
     @apply outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted;
   }
-
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
-
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 }
-
 [data-reveal=""],
 [data-reveal="stagger"] > * {
   opacity: 0;
@@ -81,13 +72,11 @@ body {
     var(--reveal-delay, 0s) + var(--reveal-i, 0) * var(--reveal-step, 0s)
   );
 }
-
 [data-reveal=""][data-shown],
 [data-reveal="stagger"][data-shown] > * {
   opacity: 1;
   transform: none;
 }
-
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -98,12 +87,10 @@ body {
     transform: none;
   }
 }
-
 .hero-rise {
   animation: hero-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
-
 .spotlight {
   position: absolute;
   pointer-events: none;
@@ -115,7 +102,23 @@ body {
   top: -80px;
   animation: spotlight 2s ease 0.75s 1 forwards;
 }
-
+/* dither the spotlight falloff so 8-bit banding doesn't read as rings */
+.spotlight-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+  /* keep the grain on the beam so the rest of the hero stays a clean black */
+  mask-image: radial-gradient(
+    ellipse 80% 90% at 28% 18%,
+    #000 0%,
+    #000 42%,
+    transparent 74%
+  );
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
 @keyframes spotlight {
   0% {
     opacity: 0;
@@ -126,7 +129,6 @@ body {
     transform: translate(-50%, -40%) scale(1);
   }
 }
-
 @media (max-width: 640px) {
   .spotlight {
     width: 230%;
@@ -135,48 +137,120 @@ body {
     top: -60px;
   }
 }
-
 /* ---------- Line loader (first visit per tab session, "/" only) ---------- */
-#om-boot { display: none; }
-html[data-boot] #om-boot { display: block; position: fixed; inset: 0; z-index: 100; }
-#om-boot .ob-cover { position: absolute; left: 0; right: 0; height: 50%; background: var(--bg); }
-#om-boot .ob-top { top: 0; }
-#om-boot .ob-bot { bottom: 0; }
-#om-boot .ob-ln { position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -1px; background: #e4e4e7; transform: scaleX(0); transform-origin: 50% 50%; will-change: transform, opacity; }
+#om-boot {
+  display: none;
+}
+html[data-boot] #om-boot {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+#om-boot .ob-cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--bg);
+}
+#om-boot .ob-top {
+  top: 0;
+}
+#om-boot .ob-bot {
+  bottom: 0;
+}
+#om-boot .ob-ln {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -1px;
+  background: #e4e4e7;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
 /* the name's mask ends 8px above the rule, so the rule never crosses a glyph */
-#om-boot .ob-nw { position: absolute; left: 0; right: 0; bottom: calc(50% + 8px); display: flex; justify-content: center; overflow: hidden; will-change: transform, opacity; }
-#om-boot .ob-nm { display: block; padding: 0 0 10px; font-weight: 500; font-size: clamp(30px, 3.3vw, 46px); letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); white-space: nowrap; transform: translateY(105%); }
+#om-boot .ob-nw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 8px);
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+#om-boot .ob-nm {
+  display: block;
+  padding: 0 0 10px;
+  font-weight: 500;
+  font-size: clamp(30px, 3.3vw, 46px);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+  transform: translateY(8px);
+  opacity: 0;
+}
 /* hero + nav wait for the loader; after a boot they use the faster mockup timings */
-html[data-booted] .hero-rise { animation-duration: 0.62s; animation-delay: calc(var(--d, 0s) * 0.5); }
-html[data-booted] .boot-nav { animation: hero-rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-html[data-boot] .hero-rise, html[data-boot] .boot-nav { animation-play-state: paused; }
-html[data-boot="open"] .hero-rise { animation-play-state: running; }
+html[data-booted] .hero-rise {
+  animation-duration: 0.62s;
+  animation-delay: calc(var(--d, 0s) * 0.5);
+}
+html[data-booted] .boot-nav {
+  animation: hero-rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+html[data-boot] .hero-rise,
+html[data-boot] .boot-nav {
+  animation-play-state: paused;
+}
+/* rise under the cover from "lit" (200ms) so text is settled when the covers open */
+html[data-boot="lit"] .hero-rise,
+html[data-boot="open"] .hero-rise,
+html[data-boot="lit"] .boot-nav,
+html[data-boot="open"] .boot-nav {
+  animation-play-state: running;
+}
 /* spotlight starts under the cover at 200ms (data-boot="lit") */
-html[data-booted] .spotlight { animation: spotlight 1.6s ease 0.05s 1 forwards; }
-html[data-boot="run"] .spotlight { animation: none; opacity: 0; }
+html[data-booted] .spotlight {
+  animation: spotlight 1.6s ease 0.05s 1 forwards;
+}
+html[data-boot="run"] .spotlight {
+  animation: none;
+  opacity: 0;
+}
 /* every hairline and section below the hero stays hidden during boot, then fades in */
-html[data-boot] main > section:not(#hero) { opacity: 0; }
-html[data-boot] #hero { border-bottom-color: transparent; }
-html[data-booted] main > section:not(#hero) { transition: opacity 0.5s; }
-html[data-booted] #hero { transition: border-color 0.5s; }
-
+html[data-boot] main > section:not(#hero) {
+  opacity: 0;
+}
+html[data-boot] #hero {
+  border-bottom-color: transparent;
+}
+html[data-booted] main > section:not(#hero) {
+  transition: opacity 0.5s;
+}
+html[data-booted] #hero {
+  transition: border-color 0.5s;
+}
 @media (prefers-reduced-motion: reduce) {
   .spotlight {
     animation: none;
     opacity: 1;
     transform: translate(-50%, -40%);
   }
-
   [data-reveal],
   [data-reveal] > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-
   .hero-rise {
     animation: none;
   }
-
-  #om-boot { display: none !important; }
+  #om-boot {
+    display: none !important;
+  }
 }
