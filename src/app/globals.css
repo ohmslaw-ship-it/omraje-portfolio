@@ -215,13 +215,15 @@ html[data-boot="lit"] .boot-nav,
 html[data-boot="open"] .boot-nav {
   animation-play-state: running;
 }
-/* spotlight starts under the cover at 200ms (data-boot="lit") */
+/* spotlight stays off during the loader and starts when the covers open */
 html[data-booted] .spotlight {
   animation: spotlight 1.6s ease 0.05s 1 forwards;
 }
-html[data-boot="run"] .spotlight {
-  animation: none;
-  opacity: 0;
+html[data-boot] .spotlight {
+  animation-play-state: paused;
+}
+html[data-boot="open"] .spotlight {
+  animation-play-state: running;
 }
 /* every hairline and section below the hero stays hidden during boot, then fades in */
 html[data-boot] main > section:not(#hero) {
