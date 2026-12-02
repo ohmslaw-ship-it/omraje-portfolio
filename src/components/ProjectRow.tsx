@@ -1,17 +1,13 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/content/projects";
-
 const linkClass =
   "focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current";
-
 function ProjectRowShot({ title, image }: { title: string; image: string }) {
   const [failed, setFailed] = useState(false);
-
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-card transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:-translate-y-1 group-hover:border-[#3f3f46]">
       {failed ? (
@@ -32,24 +28,20 @@ function ProjectRowShot({ title, image }: { title: string; image: string }) {
     </div>
   );
 }
-
 export default function ProjectRow() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [atEnd, setAtEnd] = useState(false);
   const drag = useRef({ down: false, moved: false, x: 0, left: 0 });
-
   const update = () => {
     const el = trackRef.current;
     if (!el) return;
     setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 4);
   };
-
   useEffect(() => {
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     const el = trackRef.current!;
@@ -75,6 +67,13 @@ export default function ProjectRow() {
       el.style.scrollSnapType = "";
     }
   };
+  // Keyboard: bring a card fully into view when one of its links gets focus.
+  const onCardFocus = (e: React.FocusEvent<HTMLElement>) => {
+    const row = trackRef.current;
+    if (!row) return;
+    const offset = e.currentTarget.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    row.scrollTo({ left: row.scrollLeft + offset - 24, behavior: "smooth" });
+  };
   const onClickCapture = (e: React.MouseEvent) => {
     if (drag.current.moved) {
       e.preventDefault();
@@ -82,10 +81,8 @@ export default function ProjectRow() {
       drag.current.moved = false;
     }
   };
-
   // 24px left fade only covers the bleed gutter; 48px right fade disappears at the end of the row.
   const mask = `linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - ${atEnd ? "0px" : "48px"}), ${atEnd ? "#000" : "transparent"} 100%)`;
-
   return (
     <section id="work" className="py-24 md:py-32">
       <div className="mx-auto w-full max-w-[1100px] px-6">
@@ -98,7 +95,6 @@ export default function ProjectRow() {
             </h2>
             <span className="text-sm text-muted">{projects.length} projects</span>
           </div>
-
           <div
             ref={trackRef}
             onScroll={update}
@@ -107,17 +103,21 @@ export default function ProjectRow() {
             onPointerUp={endDrag}
             onPointerLeave={endDrag}
             onClickCapture={onClickCapture}
-            tabIndex={0}
             aria-label="Selected projects"
-            className="no-scrollbar -mt-1.5 -ml-6 flex cursor-grab snap-x snap-mandatory scroll-pl-6 gap-6 overflow-x-auto pt-1.5 pl-6 outline-none select-none"
+            className="no-scrollbar -mt-1.5 -ml-6 flex cursor-grab snap-x snap-mandatory scroll-pl-6 gap-6 overflow-x-auto pt-1.5 pb-1 pl-6 select-none"
             style={{ WebkitMaskImage: mask, maskImage: mask }}
           >
             {projects.map((p) => (
               <article
                 key={p.slug}
+                onFocus={onCardFocus}
                 className="group w-[85%] min-w-0 shrink-0 snap-start md:w-[calc((100%-48px)/2.2)]"
               >
-                <Link href={`/work/${p.slug}`} className="block" draggable={false}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="focus-ring block rounded-2xl"
+                  draggable={false}
+                >
                   <ProjectRowShot title={p.title} image={p.image} />
                   <h3 className="mt-5 text-xl font-semibold leading-[1.3] tracking-[-0.015em] text-ink">
                     {p.title}

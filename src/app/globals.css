@@ -57,7 +57,7 @@ body {
   }
 
   .focus-ring {
-    @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted;
+    @apply outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted;
   }
 
   .no-scrollbar {
