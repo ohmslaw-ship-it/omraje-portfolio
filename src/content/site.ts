@@ -8,16 +8,16 @@ export const site = {
 } as const;
 export const howIWork = [
   {
-    title: "Find the real number",
-    body: "I look for the figure a decision actually turns on: the monthly cost of a prompt at volume, a risk score built from signals you can see, or a day that spent 4× its 90-day high.",
+    title: "Find the decision",
+    body: "Every tool comes down to one decision someone has to make. I find it first and design the screen around it.",
   },
   {
-    title: "Design for trust",
-    body: "If someone has to email a customer or change a live budget, they should see how the number was built, be able to change the weights, and keep the final click themselves.",
+    title: "Show the proof",
+    body: "People don't trust an answer they can't check. I show how each result was reached and leave the final call with them.",
   },
   {
-    title: "Ship and check",
-    body: "I ship a walkthrough that works in the browser, then go back and fix what the live build got wrong, from a cost figure that clipped mid-animation to type that was too small to read.",
+    title: "Ship something real",
+    body: "I don't stop at Figma. Every design becomes a working site, and I use it like a stranger would until it holds up.",
   },
 ] as const;
 export const aboutParagraph =
