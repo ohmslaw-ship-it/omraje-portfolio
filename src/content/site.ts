@@ -6,7 +6,6 @@ export const site = {
   github: "https://github.com/ohmslaw-ship-it",
   resumeUrl: "#",
 } as const;
-
 export const howIWork = [
   {
     title: "Find the real number",
@@ -21,6 +20,5 @@ export const howIWork = [
     body: "I ship a walkthrough that works in the browser, then go back and fix what the live build got wrong, from a cost figure that clipped mid-animation to type that was too small to read.",
   },
 ] as const;
-
 export const aboutParagraph =
-  "I'm finishing a B.Voc in Animation and Graphic Design at Sandip University in December 2026. I did two internships at Suenos Entertainment, one in 3D animation and one in graphic design, and then moved into AI product and UX work. I find AI genuinely fascinating. It's where product development is happening now, and where it's going.";
+  "I design and build AI products end to end: working out what a tool should do, designing the flows and interfaces in Figma, and shipping it as a site you can open. My background in animation and graphic design shows in the details, and the case studies above show how.";
