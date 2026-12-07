@@ -47,7 +47,7 @@ function kindYear(p: { kind?: string; year?: string }) {
 
 export default function ProjectRow() {
   return (
-    <section id="work" className="py-24 md:py-32">
+    <section id="work" className="pt-12 pb-24 md:pt-16 md:pb-32">
       <div className="mx-auto w-full max-w-[1100px] px-6">
         <Reveal
           style={
