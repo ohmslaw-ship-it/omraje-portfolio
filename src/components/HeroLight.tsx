@@ -7,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger);
 /** Set to false to leave the beam on while scrolling. */
 const SCROLL_FADE = true;
 const INTRO_DUR = 1.3;
-const NAME_OPACITY_FROM = 0.15;
 const MOBILE_BP = 640;
 /** v1 aimed the sideways beam 3 degrees up across the name. */
 const DESKTOP_TILT = -3;
@@ -44,7 +43,7 @@ maxDevicePixelRatio: 2,
 * so the canvas edge never shows and no band crosses the visible beam.
 */
 const LAYER_MASK =
-"linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,0.55) 86%, transparent 100%)";
+"linear-gradient(180deg, #000 0%, #000 55%, rgba(0,0,0,0.85) 64%, rgba(0,0,0,0.6) 73%, rgba(0,0,0,0.35) 81%, rgba(0,0,0,0.15) 89%, rgba(0,0,0,0.04) 95%, transparent 100%)";
 type Geo = { top: number; height: number; mobile: boolean; tilt: number };
 function whenHeroRevealed(): Promise<void> {
 const root = document.documentElement;
@@ -124,21 +123,18 @@ window.removeEventListener("resize", update);
 const ready = geo !== null;
 useLayoutEffect(() => {
 const intro = introRef.current;
-const heading = document.getElementById("hero-heading");
-if (!intro || !heading || !ready) return;
+if (!intro || !ready) return;
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-gsap.set([intro, heading], { opacity: 1 });
+gsap.set(intro, { opacity: 1 });
 return;
 }
 gsap.set(intro, { opacity: 0 });
-gsap.set(heading, { opacity: NAME_OPACITY_FROM });
 let tl: gsap.core.Timeline | null = null;
 let cancelled = false;
 void whenHeroRevealed().then(() => {
 if (cancelled) return;
 tl = gsap.timeline({ defaults: { ease: "power2.out", duration: INTRO_DUR } });
 tl.fromTo(intro, { opacity: 0 }, { opacity: 1 }, 0);
-tl.fromTo(heading, { opacity: NAME_OPACITY_FROM }, { opacity: 1 }, 0);
 });
 return () => {
 cancelled = true;

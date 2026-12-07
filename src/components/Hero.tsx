@@ -11,8 +11,8 @@ export default function Hero() {
           <div className="flex max-w-[714px] flex-col gap-[26px] sm:gap-8">
             <h1
               id="hero-heading"
-              className="text-[clamp(44px,6vw,72px)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"
-              style={{ opacity: 0.15 }}
+              className="hero-rise text-[clamp(44px,6vw,72px)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"
+              style={{ "--d": "0.12s" } as CSSProperties}
             >
               {site.name}
             </h1>
