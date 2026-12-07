@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { aboutParagraph } from "@/content/site";
+import { aboutFacts, aboutParagraphs } from "@/content/site";
 
 export default function About() {
   return (
@@ -18,9 +18,26 @@ export default function About() {
           </h2>
         </Reveal>
         <Reveal>
-          <p className="max-w-[680px] text-[18.4px] leading-[1.6] tracking-[-0.005em] text-soft md:text-[20.4px]">
-            {aboutParagraph}
-          </p>
+          <div className="space-y-6">
+            {aboutParagraphs.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 32)}
+                className="max-w-[680px] text-[18.4px] leading-[1.6] tracking-[-0.005em] text-soft md:text-[20.4px]"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <dl className="mt-14 grid max-w-[680px] grid-cols-1 gap-x-10 gap-y-7 border-t border-hair pt-10 sm:grid-cols-2">
+            {aboutFacts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-sm text-muted">{fact.label}</dt>
+                <dd className="mt-1.5 text-base leading-[1.5] text-ink">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>
