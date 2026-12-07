@@ -125,9 +125,9 @@ html[data-boot] #om-boot {
 #om-boot .ob-curve {
   position: absolute;
   top: 100%;
-  left: -25%;
-  width: 150%;
-  height: clamp(48px, 9vh, 96px);
+  left: -30%;
+  width: 160%;
+  height: clamp(120px, 22vh, 220px);
   background: #f4f4f5;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
   transform-origin: 50% 0;
