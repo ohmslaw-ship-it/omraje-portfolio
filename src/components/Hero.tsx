@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import BubbleButton from "@/components/BubbleButton";
 import HeroLight from "@/components/HeroLight";
 import { site } from "@/content/site";
 export default function Hero() {
@@ -23,36 +23,31 @@ export default function Hero() {
               {site.role}
             </p>
             <ul
-              className="hero-rise flex flex-wrap gap-x-[22px] gap-y-[10px] sm:gap-x-8 sm:gap-y-3"
+              className="hero-rise flex flex-wrap gap-3"
               style={{ "--d": "0.36s" } as CSSProperties}
             >
               <li className="basis-full sm:basis-auto">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current"
-                >
+                <BubbleButton href={`mailto:${site.email}`}>
                   {site.email}
-                </a>
+                </BubbleButton>
               </li>
               <li>
-                <Link
+                <BubbleButton
                   href={site.linkedin}
-                  className="focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   LinkedIn
-                </Link>
+                </BubbleButton>
               </li>
               <li>
-                <Link
+                <BubbleButton
                   href={site.github}
-                  className="focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   GitHub
-                </Link>
+                </BubbleButton>
               </li>
             </ul>
           </div>

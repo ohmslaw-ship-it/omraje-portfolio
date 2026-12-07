@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import BubbleButton from "@/components/BubbleButton";
 import CaseNotes from "@/components/CaseNotes";
 import Contact from "@/components/Contact";
 import TransitionLink from "@/components/TransitionLink";
@@ -77,14 +78,15 @@ export default async function CasePage({ params }: WorkPageProps) {
             <p className="mt-5 max-w-xl text-lg text-[var(--muted)]">
               {p.oneLiner}
             </p>
-            <a
+            <BubbleButton
+              variant="solid"
               href={p.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-block rounded-full bg-[var(--ink)] px-6 py-3 text-sm text-[var(--bg)] transition-opacity hover:opacity-80"
+              className="mt-8"
             >
               Live site ↗
-            </a>
+            </BubbleButton>
           </div>
           <div className="md:text-right">
             <div className="text-6xl font-semibold leading-none md:text-8xl">

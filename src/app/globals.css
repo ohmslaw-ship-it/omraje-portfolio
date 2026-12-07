@@ -234,3 +234,13 @@ html[data-booted] main > section:not(#hero) {
     display: none !important;
   }
 }
+.bb { position:relative; display:inline-flex; align-items:center; isolation:isolate; overflow:hidden; border-radius:9999px; border:1px solid #3f3f46; padding:10px 20px; font-size:15px; line-height:1.2; color:var(--ink); text-decoration:none; transition:border-color .3s; }
+.bb-fill { position:absolute; left:50%; top:100%; width:150%; aspect-ratio:1; margin-left:-75%; border-radius:50%; background:var(--ink); pointer-events:none; z-index:-1; will-change:transform; }
+.bb-label { position:relative; transition:color .3s cubic-bezier(0.22,0.61,0.36,1); }
+.bb[data-hover] { border-color:var(--ink); }
+.bb[data-hover] .bb-label { color:#050505; }
+.bb[data-variant="solid"] { background:var(--ink); border-color:var(--ink); color:#050505; }
+.bb[data-variant="solid"] .bb-fill { background:#050505; }
+.bb[data-variant="solid"][data-hover] .bb-label { color:var(--ink); }
+.bb:focus-visible { outline:2px solid var(--muted); outline-offset:2px; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .bb-fill { display:none; } .bb:hover { border-color:var(--ink); } }

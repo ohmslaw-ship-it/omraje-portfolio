@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import BubbleButton from "@/components/BubbleButton";
 import Reveal from "@/components/Reveal";
 import { site } from "@/content/site";
 // Cached so the page can stay prerendered; refreshed daily so the year rolls over on its own.
@@ -7,8 +8,6 @@ async function currentYear() {
 cacheLife("days");
 return new Date().getFullYear();
 }
-const linkClass =
-"focus-ring text-ink underline decoration-[#3f3f46] decoration-1 underline-offset-[5px] transition-colors hover:decoration-current";
 export default async function Contact() {
 const year = await currentYear();
 return (
@@ -31,26 +30,24 @@ className="focus-ring mt-[22px] inline-block max-w-full break-words text-[28px] 
 >
 {site.email}
 </a>
-<ul className="mt-[26px] flex flex-wrap gap-x-8 gap-y-3">
+<ul className="mt-[26px] flex flex-wrap gap-3">
 <li>
-<a
+<BubbleButton
 href={site.linkedin}
 target="_blank"
 rel="noopener noreferrer"
-className={linkClass}
 >
 LinkedIn
-</a>
+</BubbleButton>
 </li>
 <li>
-<a
+<BubbleButton
 href={site.github}
 target="_blank"
 rel="noopener noreferrer"
-className={linkClass}
 >
 GitHub
-</a>
+</BubbleButton>
 </li>
 </ul>
 </Reveal>
