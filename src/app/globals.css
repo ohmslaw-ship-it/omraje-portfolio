@@ -112,35 +112,15 @@ html[data-boot] #om-boot {
   align-items: center;
   justify-content: center;
 }
-#om-boot .ob-field {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-#om-boot .ob-field span {
-  position: absolute;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 15px;
-  line-height: 1;
-  color: #050505;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-}
 #om-boot .ob-nm {
   color: #050505;
   font-weight: 500;
-  font-size: clamp(40px, 5.2vw, 76px);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-size: clamp(30px, 3.3vw, 46px);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
   white-space: nowrap;
-  position: relative;
-  z-index: 1;
-}
-#om-boot .ob-nm .ob-ch {
-  display: inline-block;
-  text-align: center;
   opacity: 0;
+  transform: translateY(8px);
 }
 #om-boot .ob-curve {
   position: absolute;
