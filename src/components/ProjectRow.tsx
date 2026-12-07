@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
+import ViewCursor from "@/components/ViewCursor";
 import TransitionLink from "@/components/TransitionLink";
 import { projects } from "@/content/projects";
 
@@ -46,6 +47,8 @@ function kindYear(p: { kind?: string; year?: string }) {
 }
 
 export default function ProjectRow() {
+  const rowsRef = useRef<HTMLUListElement>(null);
+
   return (
     <section id="work" className="pt-12 pb-24 md:pt-16 md:pb-32">
       <div className="mx-auto w-full max-w-[1100px] px-6">
@@ -62,7 +65,10 @@ export default function ProjectRow() {
               {projects.length} projects
             </span>
           </div>
-          <ul className="md:[&:has(li:hover)>li:not(:hover)]:opacity-40 md:[&:has(li:focus-within)>li:not(:focus-within)]:opacity-40">
+          <ul
+            ref={rowsRef}
+            className="md:[&:has(li:hover)>li:not(:hover)]:opacity-40 md:[&:has(li:focus-within)>li:not(:focus-within)]:opacity-40"
+          >
             {projects.map((p, i) => {
               const index = String(i + 1).padStart(2, "0");
               return (
@@ -113,6 +119,7 @@ export default function ProjectRow() {
               );
             })}
           </ul>
+          <ViewCursor targetRef={rowsRef} />
         </Reveal>
       </div>
     </section>
