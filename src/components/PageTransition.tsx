@@ -58,6 +58,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const [overlayOn, setOverlayOn] = useState(false);
   const [label, setLabel] = useState("");
 
+  const overlayRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
   const domeRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
@@ -204,6 +205,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
             });
           });
         } finally {
+          overlayRef.current?.classList.remove("is-on");
           const els = [curtain, dome, labelEl, curve];
           gsap.set(els, { clearProps: "all" });
           setOverlayOn(false);
@@ -227,6 +229,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     <PageTransitionContext.Provider value={{ go }}>
       {children}
       <div
+        ref={overlayRef}
         id="om-pt"
         className={overlayOn ? "is-on" : undefined}
         aria-hidden="true"
