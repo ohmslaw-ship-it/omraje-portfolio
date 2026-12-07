@@ -29,7 +29,7 @@ function finish(){if(done)return;done=true;d.removeAttribute("data-boot");d.styl
 window.removeEventListener("keydown",onSkip);root.removeEventListener("pointerdown",onSkip);window.dispatchEvent(new Event("omboot:done"))}
 window.addEventListener("keydown",onSkip);root.addEventListener("pointerdown",onSkip);
 setTimeout(finish,3800);
-var raw=nm.textContent||"";nm.textContent="";
+var raw=nm.getAttribute("data-name")||"Om Raje";nm.textContent="";
 for(var i=0;i<raw.length;i++){
 var ch=raw[i],sp=document.createElement("span");sp.className="ob-ch";
 if(ch===" "){sp.innerHTML="&nbsp;";sp.dataset.space="1";sp.dataset.real=" "}else{sp.textContent=ch;sp.dataset.real=ch}
