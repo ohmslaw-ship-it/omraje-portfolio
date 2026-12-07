@@ -8,7 +8,7 @@ export default function Hero() {
       <HeroLight />
       <section id="hero" className="relative">
         <div className="mx-auto w-full max-w-[1100px] px-6 pt-16 pb-[88px] sm:pt-28 sm:pb-[136px]">
-          <div className="flex max-w-[714px] flex-col gap-[26px] sm:gap-8">
+          <div id="hero-copy" className="flex max-w-[714px] flex-col gap-[26px] sm:gap-8">
             <h1
               id="hero-heading"
               className="hero-rise text-[clamp(44px,6vw,72px)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"

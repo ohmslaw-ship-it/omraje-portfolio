@@ -9,7 +9,7 @@ const SCROLL_FADE = true;
 const INTRO_DUR = 1.3;
 const MOBILE_BP = 640;
 /** v1 aimed the sideways beam 3 degrees up across the name. */
-const DESKTOP_TILT = -3;
+const DESKTOP_TILT = 0;
 /*
 * The v1 beam, static (raysSpeed 0).
 * With speed 0 the shader freezes at time 0, which is a different ray pattern from the
@@ -88,7 +88,9 @@ const heroBottom = hero.getBoundingClientRect().bottom + scrollY;
 const mobile = window.innerWidth < MOBILE_BP;
 if (!mobile) {
 const width = layer.clientWidth;
-const sourceY = heroBottom / 2;
+const copy = document.getElementById("hero-copy");
+const cr = (copy ?? heading).getBoundingClientRect();
+const sourceY = cr.top + scrollY + cr.height / 2;
 const height = Math.min(width, heroBottom * 2);
 return { top: pageTopInParent + sourceY - height / 2, height, mobile, tilt: DESKTOP_TILT };
 }
