@@ -1,17 +1,14 @@
 import { site } from "@/content/site";
 
-// Static markup for the first-visit Line loader. Animated by BOOT_SCRIPT (src/lib/boot.ts); hidden unless <html data-boot>.
+// Static markup for the first-visit curtain loader. Animated by BOOT_SCRIPT (src/lib/boot.ts); hidden unless <html data-boot>.
 export default function LineLoader() {
   return (
     <div id="om-boot" aria-hidden="true" suppressHydrationWarning>
-      <div className="ob-cover ob-top" suppressHydrationWarning />
-      <div className="ob-cover ob-bot" suppressHydrationWarning />
-      <i className="ob-ln ob-a" suppressHydrationWarning />
-      <i className="ob-ln ob-b" suppressHydrationWarning />
-      <div className="ob-nw" suppressHydrationWarning>
+      <div className="ob-curtain" suppressHydrationWarning>
         <span className="ob-nm" suppressHydrationWarning>
           {site.name}
         </span>
+        <div className="ob-curve" suppressHydrationWarning />
       </div>
     </div>
   );
