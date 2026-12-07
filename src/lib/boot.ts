@@ -50,7 +50,7 @@ try{
 var t=skip?END:Math.min(END,now-t0),H=window.innerHeight,W=window.innerWidth;
 if(!curveMeasured&&curve){curveHeight=curve.offsetHeight;curveMeasured=true}
 if(!skip){
-if(now-lastFld>=70){lastFld=now;for(var fi=0;fi<fld.length;fi++){if(Math.random()<0.25)fld[fi].el.textContent=rndAZ()}}}
+if(now-lastFld>=70){lastFld=now;for(var fi=0;fi<fld.length;fi++){if(Math.random()<0.25)fld[fi].el.textContent=rndAZ()}}
 if(now-lastNm>=50){lastNm=now;for(var ni=0;ni<nameChars.length;ni++){
 var nc=nameChars[ni],lt=380+ni*75;if(nc.dataset.space||t>=lt)continue;nc.textContent=rndLike(nc.dataset.real)}}
 for(var fii=0;fii<fld.length;fii++){
@@ -66,7 +66,7 @@ if(C.dataset.space){if(t>=120){C.style.opacity="1";C.style.transform="translateY
 if(t<120){C.style.opacity="0";C.style.transform="translateY(0px)";continue}
 C.style.opacity="1";
 if(t<lck){if(!C.dataset.scr){C.textContent=rndLike(real);C.dataset.scr="1"}C.style.transform="translateY(0px)"}
-else{C.textContent=real;var st=o(seg(t,lck,lck+160));C.style.transform="translateY("+(4*(1-st))+"px)"}}}
+else{C.textContent=real;var st=o(seg(t,lck,lck+160));C.style.transform="translateY("+(4*(1-st))+"px)"}}
 var nf=o(seg(t,1150,1350));
 nm.style.opacity=String(1-nf);nm.style.transform="translateY("+(-24*nf)+"px)";
 }else{nm.style.opacity="0";nm.style.transform="translateY(-24px)"}
