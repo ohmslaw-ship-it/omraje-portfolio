@@ -33,12 +33,12 @@ var t=skip?END:Math.min(END,now-t0),H=window.innerHeight;
 if(!curveMeasured&&curve){curveHeight=curve.offsetHeight;curveMeasured=true}
 var kn=o4(seg(t,160,540));
 if(t<700){nm.style.transform="translateY("+(8*(1-kn))+"px)";nm.style.opacity=String(kn)}
-else{var kfade=o(seg(t,700,950));nm.style.opacity=String(1-kfade);nm.style.transform="translateY("+(kfade*24)+"px)"}
+else{var kfade=o(seg(t,700,950));nm.style.opacity=String(1-kfade);nm.style.transform="translateY("+(-kfade*24)+"px)"}
 if(t>=200&&!lit){lit=true;d.setAttribute("data-boot","lit")}
 var k=io4(seg(t,700,1500));
-curtain.style.transform="translateY("+(k*(H+curveHeight))+"px)";
+curtain.style.transform="translateY("+(-k*(H+curveHeight))+"px)";
 if(curve)curve.style.transform="scaleY("+(1-.85*o(seg(t,1150,1500)))+")";
-if(!shown&&t>=760){shown=true;d.setAttribute("data-boot","open")}
+if(!shown&&t>=1050){shown=true;d.setAttribute("data-boot","open")}
 if(t>=END){finish();return}
 }catch(e){finish();return}
 requestAnimationFrame(frame);
