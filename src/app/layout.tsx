@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransitionProvider } from "@/components/PageTransition";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { site } from "@/content/site";
 import { BOOT_SCRIPT } from "@/lib/boot";
@@ -44,7 +45,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <SmoothScrollProvider>
-          {children}
+          <PageTransitionProvider>{children}</PageTransitionProvider>
         </SmoothScrollProvider>
       </body>
     </html>

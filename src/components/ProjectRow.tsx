@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
+import TransitionLink from "@/components/TransitionLink";
 import { projects } from "@/content/projects";
 
 const rowEase = "duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)]";
@@ -70,8 +70,9 @@ export default function ProjectRow() {
                   key={p.slug}
                   className="border-t border-line transition-opacity duration-500 last:border-b"
                 >
-                  <Link
+                  <TransitionLink
                     href={`/work/${p.slug}`}
+                    label={p.title}
                     className="group focus-ring block py-8 md:py-9"
                     aria-label={`${p.title} case study`}
                   >
@@ -107,7 +108,7 @@ export default function ProjectRow() {
                         className="mt-6 md:mt-0"
                       />
                     </div>
-                  </Link>
+                  </TransitionLink>
                 </li>
               );
             })}

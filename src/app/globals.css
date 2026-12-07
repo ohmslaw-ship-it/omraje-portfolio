@@ -177,3 +177,60 @@ html[data-booted] main > section:not(#hero) {
     display: none !important;
   }
 }
+#om-pt {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: auto;
+}
+#om-pt.is-on {
+  display: block;
+}
+#om-pt .pt-curtain {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+#om-pt .pt-dome {
+  position: absolute;
+  bottom: 100%;
+  left: -30%;
+  width: 160%;
+  height: clamp(120px, 22vh, 220px);
+  background: #f4f4f5;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform-origin: 50% 100%;
+  margin-bottom: -1px;
+  will-change: transform;
+}
+#om-pt .pt-curve {
+  position: absolute;
+  top: 100%;
+  left: -30%;
+  width: 160%;
+  height: clamp(120px, 22vh, 220px);
+  background: #f4f4f5;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform-origin: 50% 0;
+  margin-top: -1px;
+  will-change: transform;
+}
+#om-pt .pt-label {
+  color: #050505;
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 84px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #om-pt {
+    display: none !important;
+  }
+}

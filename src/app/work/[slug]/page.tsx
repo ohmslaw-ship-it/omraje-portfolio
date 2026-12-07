@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { projects } from "@/content/projects";
 import CaseNotes from "@/components/CaseNotes";
 import Contact from "@/components/Contact";
+import TransitionLink from "@/components/TransitionLink";
+import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -52,15 +52,20 @@ export default async function CasePage({ params }: WorkPageProps) {
     <>
       <div className="sticky top-0 z-40 border-b border-hair bg-bg">
         <div className="mx-auto flex w-full max-w-[1100px] items-center justify-between px-6 py-5">
-          <Link href="/" className="focus-ring text-lg font-semibold text-ink">
+          <TransitionLink
+            href="/"
+            label={site.name}
+            className="focus-ring text-lg font-semibold text-ink"
+          >
             {site.name}
-          </Link>
-          <Link
+          </TransitionLink>
+          <TransitionLink
             href="/#work"
+            label={site.name}
             className="focus-ring text-sm text-muted transition-colors hover:text-ink"
           >
             ← All work
-          </Link>
+          </TransitionLink>
         </div>
       </div>
       <main className="mx-auto w-full max-w-[1100px] px-6 pb-24 pt-14 md:pt-20">
@@ -119,18 +124,26 @@ export default async function CasePage({ params }: WorkPageProps) {
           <CaseNotes title={p.title} image={p.image} notes={p.notes} />
         </section>
         <nav className="mt-32 grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-10">
-          <Link href={`/work/${prev.slug}`} className="group">
+          <TransitionLink
+            href={`/work/${prev.slug}`}
+            label={prev.title}
+            className="group"
+          >
             <span className="text-sm text-[var(--muted)]">← Previous</span>
             <div className="mt-2 text-2xl font-semibold group-hover:underline underline-offset-4">
               {prev.title}
             </div>
-          </Link>
-          <Link href={`/work/${next.slug}`} className="group text-right">
+          </TransitionLink>
+          <TransitionLink
+            href={`/work/${next.slug}`}
+            label={next.title}
+            className="group text-right"
+          >
             <span className="text-sm text-[var(--muted)]">Next →</span>
             <div className="mt-2 text-2xl font-semibold group-hover:underline underline-offset-4">
               {next.title}
             </div>
-          </Link>
+          </TransitionLink>
         </nav>
       </main>
       <div className="border-t border-hair">
