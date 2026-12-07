@@ -115,8 +115,8 @@ html[data-boot] #om-boot {
 #om-boot .ob-nm {
   color: #050505;
   font-weight: 500;
-  font-size: clamp(30px, 3.3vw, 46px);
-  letter-spacing: -0.01em;
+  font-size: clamp(40px, 5vw, 84px);
+  letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
   opacity: 0;
