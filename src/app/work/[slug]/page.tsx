@@ -27,11 +27,9 @@ export async function generateMetadata({
       title: `${project.title} — ${site.name}`,
       description: project.oneLiner,
       url: `/work/${project.slug}`,
-      images: "/opengraph-image",
     },
     twitter: {
       card: "summary_large_image",
-      images: "/opengraph-image",
       title: `${project.title} — ${site.name}`,
       description: project.oneLiner,
     },
