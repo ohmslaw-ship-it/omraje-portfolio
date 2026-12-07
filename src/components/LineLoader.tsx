@@ -5,9 +5,10 @@ export default function LineLoader() {
   return (
     <div id="om-boot" aria-hidden="true" suppressHydrationWarning>
       <div className="ob-curtain" suppressHydrationWarning>
-        <span className="ob-nm" suppressHydrationWarning>
+        <div className="ob-field" suppressHydrationWarning />
+        <div className="ob-nm" suppressHydrationWarning>
           {site.name}
-        </span>
+        </div>
         <div className="ob-curve" suppressHydrationWarning />
       </div>
     </div>
