@@ -92,52 +92,6 @@ body {
   animation: hero-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
-.spotlight {
-  position: absolute;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  height: 169%;
-  width: 84%;
-  left: 240px;
-  top: -80px;
-  animation: spotlight 2s ease 0.75s 1 forwards;
-}
-/* dither the spotlight falloff so 8-bit banding doesn't read as rings */
-.spotlight-noise {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.08;
-  mix-blend-mode: soft-light;
-  /* keep the grain on the beam so the rest of the hero stays a clean black */
-  mask-image: radial-gradient(
-    ellipse 80% 90% at 28% 18%,
-    #000 0%,
-    #000 42%,
-    transparent 74%
-  );
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-@media (max-width: 640px) {
-  .spotlight {
-    width: 230%;
-    height: 120%;
-    left: -30%;
-    top: -60px;
-  }
-}
 /* ---------- Line loader (first visit per tab session, "/" only) ---------- */
 #om-boot {
   display: none;
@@ -215,34 +169,16 @@ html[data-boot="lit"] .boot-nav,
 html[data-boot="open"] .boot-nav {
   animation-play-state: running;
 }
-/* spotlight stays off during the loader and starts when the covers open */
-html[data-booted] .spotlight {
-  animation: spotlight 1.6s ease 0.05s 1 forwards;
-}
-html[data-boot] .spotlight {
-  animation-play-state: paused;
-}
-html[data-boot="open"] .spotlight {
-  animation-play-state: running;
-}
-/* every hairline and section below the hero stays hidden during boot, then fades in */
+/* every section below the hero stays hidden during boot, then fades in */
 html[data-boot] main > section:not(#hero) {
   opacity: 0;
-}
-html[data-boot] #hero {
-  border-bottom-color: transparent;
 }
 html[data-booted] main > section:not(#hero) {
   transition: opacity 0.5s;
 }
-html[data-booted] #hero {
-  transition: border-color 0.5s;
-}
 @media (prefers-reduced-motion: reduce) {
-  .spotlight {
-    animation: none;
-    opacity: 1;
-    transform: translate(-50%, -40%);
+  #hero-heading {
+    opacity: 1 !important;
   }
   [data-reveal],
   [data-reveal] > * {
