@@ -19,6 +19,8 @@ export type Project = {
   caseStudyUrl: string;
   image: string;
   accentColor?: string;
+  kind?: string;
+  year?: string;
 };
 
 export const projects: Project[] = [
@@ -57,6 +59,8 @@ export const projects: Project[] = [
     liveUrl: "https://tokenscope-murex.vercel.app/",
     caseStudyUrl: "#",
     image: "/projects/tokenscope.jpg",
+    kind: "Self-initiated",
+    year: "2026",
   },
   {
     slug: "needfire",
@@ -93,6 +97,8 @@ export const projects: Project[] = [
     liveUrl: "https://needfire.vercel.app/",
     caseStudyUrl: "https://needfire.vercel.app/case-study",
     image: "/projects/needfire.jpg",
+    kind: "Self-initiated",
+    year: "2026",
   },
   {
     slug: "adsgpt-command-center",
@@ -129,6 +135,8 @@ export const projects: Project[] = [
     liveUrl: "https://adsgpt-command-center.vercel.app/",
     caseStudyUrl: "#",
     image: "/projects/adsgpt-command-center.jpg",
+    kind: "Unofficial concept",
+    year: "2026",
   },
 ];
 
