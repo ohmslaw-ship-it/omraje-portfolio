@@ -78,6 +78,16 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={site.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring text-muted transition-colors hover:text-ink"
+              >
+                Résumé
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

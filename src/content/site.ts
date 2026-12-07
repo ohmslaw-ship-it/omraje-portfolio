@@ -2,9 +2,9 @@ export const site = {
   name: "Om Raje",
   role: "AI product & UX designer",
   email: "notomraje@gmail.com",
-  linkedin: "https://www.linkedin.com/in/om-raje-a06103286",
+  linkedin: "https://www.linkedin.com/in/om-raje-design",
   github: "https://github.com/ohmslaw-ship-it",
-  resumeUrl: "#",
+  resumeUrl: "/Om-Raje-Resume.pdf",
 } as const;
 export const howIWork = [
   {

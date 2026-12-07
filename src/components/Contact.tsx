@@ -49,6 +49,15 @@ rel="noopener noreferrer"
 GitHub
 </BubbleButton>
 </li>
+<li>
+<BubbleButton
+href={site.resumeUrl}
+target="_blank"
+rel="noopener noreferrer"
+>
+Résumé
+</BubbleButton>
+</li>
 </ul>
 </Reveal>
 <div className="mt-[88px] flex items-center justify-between border-t border-hair pt-[22px] pb-[30px] text-sm text-muted sm:mt-[120px]">

@@ -49,6 +49,15 @@ export default function Hero() {
                   GitHub
                 </BubbleButton>
               </li>
+              <li>
+                <BubbleButton
+                  href={site.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Résumé
+                </BubbleButton>
+              </li>
             </ul>
           </div>
         </div>
