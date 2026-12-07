@@ -70,11 +70,17 @@ export default async function CasePage({ params }: WorkPageProps) {
         </div>
       </div>
       <main className="mx-auto w-full max-w-[1100px] px-6 pb-24 pt-14 md:pt-20">
-        <header className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
+        <header>
+          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
             <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">
               {p.title}
             </h1>
+            {p.label ? (
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {p.label}
+              </p>
+            ) : null}
             <p className="mt-5 max-w-xl text-lg text-[var(--muted)]">
               {p.oneLiner}
             </p>
@@ -96,6 +102,33 @@ export default async function CasePage({ params }: WorkPageProps) {
               {p.headerLine ?? p.insight}
             </p>
           </div>
+          </div>
+          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-hair pt-10 md:grid-cols-4 md:gap-x-10">
+            <div>
+              <dt className="text-sm text-muted">Role</dt>
+              <dd className="mt-1.5 text-base leading-[1.5] text-ink">
+                {p.role}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Timeline</dt>
+              <dd className="mt-1.5 text-base leading-[1.5] text-ink">
+                {p.timeline}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Tools</dt>
+              <dd className="mt-1.5 text-base leading-[1.5] text-ink">
+                {p.tools.join(", ")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Type</dt>
+              <dd className="mt-1.5 text-base leading-[1.5] text-ink">
+                {p.kind}
+              </dd>
+            </div>
+          </dl>
         </header>
         {/* Pinned stacking cards */}
         <section className="mt-28">
@@ -124,6 +157,21 @@ export default async function CasePage({ params }: WorkPageProps) {
             What to look at
           </h2>
           <CaseNotes title={p.title} image={p.image} notes={p.notes} />
+        </section>
+        <section className="mt-32">
+          <h2 className="mb-10 text-3xl font-semibold tracking-tight">
+            What&apos;s next
+          </h2>
+          <ul className="max-w-2xl space-y-5">
+            {p.whatsNext.map((line) => (
+              <li
+                key={line}
+                className="text-lg leading-relaxed text-[var(--muted)]"
+              >
+                {line}
+              </li>
+            ))}
+          </ul>
         </section>
         <nav className="mt-32 grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-10">
           <TransitionLink

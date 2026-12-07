@@ -21,6 +21,11 @@ export type Project = {
   accentColor?: string;
   kind?: string;
   year?: string;
+  role: string;
+  timeline: string;
+  tools: string[];
+  label?: string;
+  whatsNext: string[];
 };
 
 export const projects: Project[] = [
@@ -61,6 +66,14 @@ export const projects: Project[] = [
     image: "/projects/tokenscope.jpg",
     kind: "Self-initiated",
     year: "2026",
+    role: "Solo: product, UX and build",
+    timeline: "Nov 2026",
+    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    whatsNext: [
+      "Pull live model pricing so costs never go stale",
+      "Share a comparison as a link, so a team can discuss one setup",
+      "Test with a few developers to see if the monthly-cost view changes which model they pick",
+    ],
   },
   {
     slug: "needfire",
@@ -84,7 +97,7 @@ export const projects: Project[] = [
       {
         n: 2,
         title: "A reason she can check",
-        body: "Northshore Legal is scored 87 because the champion left, not because a model said so. The same reason appears in the table below, and in Settings she can change the weight of that signal and watch the lists move.",
+        body: "In the sample workspace, Northshore Legal is scored 87 because the champion left, not because a model said so. The same reason appears in the table below, and in Settings she can change the weight of that signal and watch the lists move.",
         pos: { x: 41, y: 40 },
       },
       {
@@ -99,6 +112,15 @@ export const projects: Project[] = [
     image: "/projects/needfire.jpg",
     kind: "Self-initiated",
     year: "2026",
+    role: "Solo: product, UX and build",
+    timeline: "Nov 2026",
+    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    label: "Sample workspace. Northshore Legal is fictional data.",
+    whatsNext: [
+      "A mobile layout for the app screens",
+      "Connect live sources, starting with Stripe and Intercom, so the brief is about a real customer book, not a seeded one",
+      "A Monday email of the brief, and a record of which drafts were actually sent",
+    ],
   },
   {
     slug: "adsgpt-command-center",
@@ -137,6 +159,15 @@ export const projects: Project[] = [
     image: "/projects/adsgpt-command-center.jpg",
     kind: "Unofficial concept",
     year: "2026",
+    role: "Solo: product, UX and build",
+    timeline: "Nov 2026",
+    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    label: "Unofficial concept. Not affiliated with AdsGPT or Venxr.",
+    whatsNext: [
+      "Test the dashboard with a few real advertisers to find which numbers they check first",
+      "Add alerts when a campaign starts wasting spend, so nobody has to watch the dashboard",
+      "Measure whether the AI suggestions get applied, the real test of whether they help",
+    ],
   },
 ];
 
