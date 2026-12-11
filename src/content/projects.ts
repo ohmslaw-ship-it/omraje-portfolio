@@ -30,6 +30,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "margin",
+    title: "Margin",
+    oneLiner: "A launch site for a phone designed to be put down.",
+    headerLine: "Sold on what it leaves out.",
+    insight:
+      "Margin One has seven tools and no app store. The page sells that restraint directly, with a whole section on what the phone won't do.",
+    keyNumber: "7",
+    problem:
+      "Phones are built to hold attention. Minimalist phones sell the opposite, but their launch pages usually look like every other gadget launch: dark, glossy and loud, which undercuts the product before you read a word.",
+    decision:
+      "I built the page to behave like the phone: paper colour instead of black glass, an e-ink refresh on every screen change instead of slick transitions, one honest demo of the real OS, and a screen-time calculator as the only interactive moment. I dropped a scroll-driven manifesto because it felt cheap, and replaced a CSS-drawn phone with real renders.",
+    notes: [
+      {
+        n: 1,
+        title: "The lock screen is the hero",
+        body: "No app grid, no widgets. The first screen anyone sees is the time and the date in plain type, the same lock screen used on every phone across the page. It tells you what the product is before any copy does.",
+        pos: { x: 50, y: 80 },
+      },
+      {
+        n: 2,
+        title: "A headline about a habit",
+        body: "\"Your life, in the margins.\" sells what changes for you, not a spec. The specs are there, further down in The details, for anyone who wants them.",
+        pos: { x: 64, y: 17 },
+      },
+      {
+        n: 3,
+        title: "One price, said once",
+        body: "Pre-order · $449. No tiers, no subscription, and the same price in the pre-order section, so nobody meets a different number halfway down the page.",
+        pos: { x: 85, y: 62 },
+      },
+    ],
+    liveUrl: "https://margin-rho-virid.vercel.app/",
+    caseStudyUrl: "#",
+    image: "/projects/margin.jpg",
+    kind: "Fictional product",
+    year: "2026",
+    role: "Solo: concept, brand, UX and build",
+    timeline: "Dec 2026",
+    tools: ["Cursor", "Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+    label: "Margin One is a fictional product. No orders are taken. The lifestyle photo is AI-generated.",
+    whatsNext: [
+      "Make the OS demo list clickable, so you can jump straight to a tool",
+      "A second lifestyle photo, showing the phone left alone",
+      "Test whether the screen-time number actually changes how people feel about their phone",
+    ],
+  },
+  {
     slug: "tokenscope",
     title: "Tokenscope",
     oneLiner: "What an LLM prompt costs per month, for people about to ship.",
