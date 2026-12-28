@@ -133,25 +133,25 @@ export const projects: Project[] = [
     problem:
       "Most early SaaS founders find out a customer is leaving after the decision is already made. Payments, renewal dates, and support tickets live in different tools, and the platforms that try to join them up are built for customer-success teams they do not have.",
     decision:
-      "The obvious alternative was a predicted churn score from a model. I rejected that. A founder will not email a customer because a model said 82 and offered no reason she can check, so Needfire uses a weighted, rule-based score from signals she already understands: a login drop, unused seats, support sentiment, a failed payment, a champion leaving, and a renewal inside 30 days. In Settings she can change each weight, and the lists update immediately.",
+      "The obvious alternative was a predicted churn score from a model. I rejected that. A founder will not email a customer because a model said 82 and offered no reason she can check, so Needfire uses a weighted, rule-based score from signals she already understands: a login drop, unused seats, support sentiment, a failed payment, a champion leaving, and a renewal inside 30 days. In Settings she can re-weight those signals and move the Critical and Watch thresholds, and a Who moves panel shows which accounts change tier as she drags.",
     notes: [
       {
         n: 1,
         title: "A brief, not a dashboard",
-        body: "The home screen is a few KPIs, three accounts that cannot wait, and a short at-risk table. I cut trends, playbooks, and a wall of charts so a founder can name who needs her, and why, before standup.",
-        pos: { x: 22, y: 24 },
+        body: "The Brief is a few KPIs, three Can't wait cards, and a short at-risk table beside the sidebar. I cut trends, playbooks, and a wall of charts so a founder can name who needs her, and why, before standup.",
+        pos: { x: 52, y: 22 },
       },
       {
         n: 2,
         title: "A reason she can check",
-        body: "In the sample workspace, Northshore Legal is scored 87 because the champion left, not because a model said so. The same reason appears in the table below, and in Settings she can change the weight of that signal and watch the lists move.",
-        pos: { x: 41, y: 40 },
+        body: "In the sample workspace, Northshore Legal is scored 87 because the champion left, not because a model said so. The same reason sits on the Can't wait card and in the table below, where she can open the account drawer and check the signals behind the number.",
+        pos: { x: 40, y: 46 },
       },
       {
         n: 3,
         title: "Drafts she sends herself",
-        body: "Each Can't wait card ends with Draft email. Needfire writes the message in three tones, and she copies it into her own inbox. A button that sent the mail for her would have been faster, and a trust problem.",
-        pos: { x: 72, y: 54 },
+        body: "Each Can't wait card shows a draft preview and Open draft. Needfire writes the message in three tones, and she copies it into her own inbox. A button that sent the mail for her would have been faster, and a trust problem.",
+        pos: { x: 36, y: 64 },
       },
     ],
     liveUrl: "https://needfire.vercel.app/",
@@ -164,9 +164,9 @@ export const projects: Project[] = [
     tools: ["Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
     label: "Sample workspace. Northshore Legal is fictional data.",
     whatsNext: [
-      "A mobile layout for the app screens",
       "Connect live sources, starting with Stripe and Intercom, so the brief is about a real customer book, not a seeded one",
       "A Monday email of the brief, and a record of which drafts were actually sent",
+      "Tighten the account drawer so signal history is as easy to scan as the brief",
     ],
   },
   {
