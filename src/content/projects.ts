@@ -115,7 +115,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Solo: product, UX and build",
     timeline: "Nov 2026",
-    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    tools: ["Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
     whatsNext: [
       "Pull live model pricing so costs never go stale",
       "Share a comparison as a link, so a team can discuss one setup",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Solo: product, UX and build",
     timeline: "Nov 2026",
-    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    tools: ["Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
     label: "Sample workspace. Northshore Legal is fictional data.",
     whatsNext: [
       "A mobile layout for the app screens",
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Solo: product, UX and build",
     timeline: "Nov 2026",
-    tools: ["Figma", "Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
+    tools: ["Cursor", "Next.js", "TypeScript", "Tailwind CSS"],
     label: "Unofficial concept. Not affiliated with AdsGPT or Venxr.",
     whatsNext: [
       "Test the dashboard with a few real advertisers to find which numbers they check first",
