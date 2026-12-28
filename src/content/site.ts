@@ -17,12 +17,12 @@ export const howIWork = [
   },
   {
     title: "Ship something real",
-    body: "I don't stop at Figma. Every design becomes a working site, and I use it like a stranger would until it holds up.",
+    body: "I don't stop at the mockup. Every design becomes a working site, and I use it like a stranger would until it holds up.",
   },
 ] as const;
 export const aboutParagraphs = [
   "I started in animation and graphic design, which is where I learned to care about timing, hierarchy and the small details people feel but don't notice. Somewhere along the way I got more interested in why a screen exists than how it looks, and that pulled me into product.",
-  "Now I design and build AI products end to end: working out the one decision a tool should help someone make, designing the flows in Figma, and shipping it as a real site I test like a stranger would. The three case studies above are that process, start to finish.",
+  "Now I design and build AI products end to end: working out the one decision a tool should help someone make, designing directly in code, and shipping it as a real site I test like a stranger would. The three case studies above are that process, start to finish.",
   "I've wrapped up my degree and I'm available to start right away in a product or UX role. I'm based in Pune, open to relocating, and happy to work remotely.",
 ] as const;
 
