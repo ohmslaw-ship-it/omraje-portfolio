@@ -133,7 +133,7 @@ export const projects: Project[] = [
     problem:
       "Most early SaaS founders find out a customer is leaving after the decision is already made. Payments, renewal dates, and support tickets live in different tools, and the platforms that try to join them up are built for customer-success teams they do not have.",
     decision:
-      "The obvious alternative was a predicted churn score from a model. I rejected that. A founder will not email a customer because a model said 82 and offered no reason she can check, so Needfire uses a weighted, rule-based score from signals she already understands: a login drop, unused seats, support sentiment, a failed payment, a champion leaving, and a renewal inside 30 days. In Settings she can re-weight those signals and move the Who moves threshold, and the brief updates as she goes.",
+      "The obvious alternative was a predicted churn score from a model. I rejected that. A founder will not email a customer because a model said 82 and offered no reason she can check, so Needfire uses a weighted, rule-based score from signals she already understands: a login drop, unused seats, support sentiment, a failed payment, a champion leaving, and a renewal inside 30 days. In Settings she can re-weight those signals and move the Critical and Watch thresholds, and a Who moves panel shows which accounts change tier as she drags.",
     notes: [
       {
         n: 1,
